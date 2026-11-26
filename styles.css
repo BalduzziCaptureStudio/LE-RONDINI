@@ -723,7 +723,8 @@ a:hover { color: var(--accent-dark); }
 .cal__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.35rem; }
 .cal__summary { margin: 0; font-weight: 500; }
 .cal__clear { padding: 0.5rem 0; border: 0; background: none; color: var(--accent-dark); font: inherit; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-.cal__note { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+.cal__note, .cal__until { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+.cal__day.is-closed .cal__num { opacity: 0.6; }
 
 /* 9. Footer ------------------------------------------------------------- */
 .site-footer {

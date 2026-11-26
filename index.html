@@ -538,7 +538,6 @@
           <li data-i18n="know.items.2">All'inizio della via c'è un alimentari, raggiungibile a piedi (al ritorno c'è una bella salita, con le borse della spesa conviene l'auto).</li>
           <li data-i18n="know.items.3">La strada per gli Spiazzi (7 km) è di montagna: in inverno gomme da neve o catene a bordo sono indispensabili.</li>
           <li data-i18n="know.items.4">Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00.</li>
-          <li data-i18n="know.items.5">Per neonati e bambini piccoli: non abbiamo culla né seggiolone. In terrazza i bambini vanno sempre sorvegliati.</li>
         </ul>
       </div>
     </section>
@@ -574,8 +573,9 @@
         <h2 id="enquiry-title" class="section__title" data-i18n="enquiry.title">Richiedi disponibilità</h2>
         <p class="enquiry__intro" data-i18n="enquiry.intro">Scrivici date e numero di ospiti: la richiesta arriva direttamente a noi.</p>
         <ul class="enquiry__prices">
-          <li data-i18n="enquiry.prices.0">110 € a notte; 150 € a luglio e agosto, per il ponte di Sant'Ambrogio e per le feste natalizie (23 dicembre – 6 gennaio).</li>
-          <li data-i18n="enquiry.prices.1">Pulizie finali: 40 € fino a 4 ospiti, 60 € per 5 o 6 ospiti.</li>
+          <li data-i18n="enquiry.prices.0">110 € a notte; 150 € per il ponte di Sant'Ambrogio e per le feste natalizie (23 dicembre – 6 gennaio).</li>
+          <li data-i18n="enquiry.prices.1">Soggiorno minimo 4 notti (3 per il ponte di Sant'Ambrogio).</li>
+          <li data-i18n="enquiry.prices.2">Pulizie finali: 40 € fino a 4 ospiti, 60 € per 5 o 6 ospiti.</li>
           <li><a data-whatsapp="enquiry.monthlyMessage" target="_blank" rel="noopener" href="https://wa.me/61431798927?text=Ciao%20Davide%21%20Vorrei%20informazioni%20per%20affittare%20Le%20Rondini%20per%20uno%20o%20pi%C3%B9%20mesi%20interi." data-i18n="enquiry.monthly">Per affitti di mesi interi, scrivimi direttamente</a></li>
         </ul>
 
@@ -604,13 +604,14 @@
               <!-- Availability calendar: shown by main.js from calendario.json; without it the date fields below still work -->
               <div class="field cal-field" data-cal hidden>
                 <p class="cal-field__label" data-i18n="calendar.title">Scegli le date</p>
-                <p class="cal-field__hint" data-i18n="calendar.hint">Tocca il giorno di arrivo e poi quello di partenza.</p>
+                <p class="cal-field__hint" data-i18n="calendar.hint">Tocca il giorno di arrivo e poi quello di partenza. Soggiorno minimo 4 notti.</p>
                 <div class="cal" role="group" aria-label="Calendario delle disponibilità"></div>
                 <p class="cal__legend"><span class="cal__dot" aria-hidden="true"></span> <span class="cal__legend-text">= 150 € a notte · altri giorni 110 €</span></p>
                 <div class="cal__foot">
                   <p class="cal__summary" aria-live="polite"></p>
                   <button type="button" class="cal__clear" data-i18n="calendar.clear" hidden>Cancella le date</button>
                 </div>
+                <p class="cal__until">Al momento si può prenotare fino al 31 maggio 2027.</p>
                 <p class="cal__note" data-i18n="calendar.note">Prezzo indicativo: ti confermiamo disponibilità e totale via email.</p>
               </div>
               <input type="hidden" name="preventivo" value="">

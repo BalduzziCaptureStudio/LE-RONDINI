@@ -282,6 +282,7 @@
     var summary = $('.cal__summary', box);
     var clearBtn = $('.cal__clear', box);
     var legend = $('.cal__legend-text', box);
+    var untilNote = $('.cal__until', box);
     var wide = window.matchMedia('(min-width: 700px)');
     var cfg = null;
     var booked = {};
@@ -294,9 +295,7 @@
     function valid(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
     function rate(s) {
       var md = s.slice(5);
-      var high = (cfg.altaStagione || []).some(function (r) {
-        return r.dal <= r.al ? (md >= r.dal && md <= r.al) : (md >= r.dal || md <= r.al);
-      });
+      var high = (cfg.altaStagione || []).some(function (r) { return inRange(r, md); });
       return high ? cfg.prezzi.alta : cfg.prezzi.base;
     }
     function free(a, b) {
@@ -304,21 +303,43 @@
       return true;
     }
     function stayCost(a, b) { var sum = 0; for (var d = a; d < b; d = addDays(d, 1)) sum += rate(d); return sum; }
+    function md(s) { return s.slice(5); }
+    function inRange(r, m) { return r.dal <= r.al ? (m >= r.dal && m <= r.al) : (m >= r.dal || m <= r.al); }
+    function minNights(a) {
+      var ex = (cfg.eccezioniMinimo || []).filter(function (r) { return inRange(r, md(a)); })[0];
+      return ex ? ex.minimo : (cfg.minimoNotti || 1);
+    }
+    function lastNight() { return valid(cfg.prenotabileFino) ? cfg.prenotabileFino : addDays(today, 540); }
+    function maxDeparture() { return addDays(lastNight(), 1); }
+    function canArrive(s) {
+      var end = addDays(s, minNights(s));
+      return s >= today && s <= lastNight() && end <= maxDeparture() && free(s, end);
+    }
     function cleaning() { return (+guests.value || 2) >= 5 ? cfg.pulizie.da5ospiti : cfg.pulizie.finoA4ospiti; }
     function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
     function fmt(d, opts) { var s = new Intl.DateTimeFormat(lang, opts).format(d); return s.charAt(0).toUpperCase() + s.slice(1); }
     function monthStart(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
     function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
     var first = monthStart(new Date());
-    var last = addMonths(first, 17);
+    var last = addMonths(first, 17);   /* replaced by the month of 'prenotabileFino' once calendario.json is loaded */
 
+    function untilText() {
+      return fill(t('calendar.until', 'Al momento si può prenotare fino al {date}.'),
+        { date: new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(parse(lastNight())) });
+    }
     function nightsText(n) { return n === 1 ? t('calendar.night', '1 notte') : fill(t('calendar.nights', '{n} notti'), { n: n }); }
 
     function update() {
       var a = valid(arrival.value) ? arrival.value : '';
       var b = valid(departure.value) ? departure.value : '';
-      var clash = a && b && b > a && !free(a, b);
-      arrival.setCustomValidity(clash ? t('calendar.bookedError', 'Alcune notti scelte sono già occupate: scegli altre date.') : '');
+      var problem = '';
+      if (a && b && b > a) {
+        if (!free(a, b)) problem = t('calendar.bookedError', 'Alcune notti scelte sono già occupate: scegli altre date.');
+        else if (nights(a, b) < minNights(a)) problem = fill(t('calendar.minError', 'Il soggiorno minimo è di {n} notti.'), { n: minNights(a) });
+        else if (b > maxDeparture() || a < today) problem = untilText();
+      }
+      var clash = !!problem;
+      arrival.setCustomValidity(problem);
       clearBtn.hidden = !a;
       if (a && b && b > a && !clash) {
         var n = nights(a, b), stay = stayCost(a, b), c = cleaning();
@@ -327,8 +348,9 @@
         quote.value = n + (n === 1 ? ' notte' : ' notti') + ' dal ' + a + ' al ' + b + ', ' + guests.value + ' ospiti: ' +
           stay + ' € + pulizie ' + c + ' € = ' + (stay + c) + ' € (stima dal calendario del sito)';
       } else {
-        summary.textContent = clash ? t('calendar.bookedError', 'Alcune notti scelte sono già occupate: scegli altre date.')
-          : (a && !b ? t('calendar.pickDeparture', 'Ora scegli il giorno di partenza.') : t('calendar.pickArrival', 'Scegli il giorno di arrivo.'));
+        summary.textContent = clash ? problem
+          : (a && !b ? fill(t('calendar.pickDeparture', 'Ora scegli il giorno di partenza (minimo {n} notti).'), { n: minNights(a) })
+            : t('calendar.pickArrival', 'Scegli il giorno di arrivo.'));
         quote.value = '';
       }
     }
@@ -337,11 +359,13 @@
       var past = s < today;
       var isBooked = !!booked[s];
       var picking = a && !b;
-      var asCheckout = picking && s > a && free(a, s);
-      var asArrival = !past && !isBooked;
-      var enabled = !past && (asArrival || asCheckout);
+      var asCheckout = picking && s >= addDays(a, minNights(a)) && s <= maxDeparture() && free(a, s);
+      var asArrival = canArrive(s);
+      var tooShort = picking && s > a && s < addDays(a, minNights(a));   /* inside the minimum stay: not a departure, not a new arrival */
+      var enabled = !past && !tooShort && (asArrival || asCheckout);
       var cls = ['cal__day'];
       if (isBooked) cls.push('is-booked');
+      if (s > lastNight()) cls.push('is-closed');
       if (s === today) cls.push('is-today');
       if (rate(s) === cfg.prezzi.alta) cls.push('is-high');
       if (s === a) cls.push('is-start');
@@ -349,7 +373,7 @@
       if (a && b && s > a && s < b) cls.push('is-range');
       var d = parse(s);
       var label = fmt(d, { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' +
-        (isBooked ? t('calendar.booked', 'occupato') : fill(t('calendar.perNight', '{price} € a notte'), { price: rate(s) }));
+        (isBooked ? t('calendar.booked', 'occupato') : (s > lastNight() ? t('calendar.closed', 'non prenotabile') : fill(t('calendar.perNight', '{price} € a notte'), { price: rate(s) })));
       var dot = '<span class="cal__dot" aria-hidden="true"></span>';   /* high-season nights get a small dot */
       return '<button type="button" class="' + cls.join(' ') + '" data-date="' + s + '"' + (enabled ? '' : ' disabled') +
         ' aria-pressed="' + (s === a || s === b) + '" aria-label="' + label.replace(/"/g, '&quot;') + '">' +
@@ -388,6 +412,7 @@
         '</div><div class="cal__months">';
       for (var i = 0; i < count; i++) html += monthHTML(addMonths(view, i), a, b);
       cal.innerHTML = html + '</div>';
+      untilNote.textContent = untilText();
       legend.textContent = fill(t('calendar.legend', '= {high} € a notte · altri giorni {base} €'), { high: cfg.prezzi.alta, base: cfg.prezzi.base });
       if (keepFocus) { var f = $('[data-date="' + keepFocus + '"]', cal) || $('.' + keepFocus, cal); if (f && !f.disabled) f.focus(); }
       update();
@@ -407,8 +432,8 @@
       var s = btn.getAttribute('data-date');
       var a = valid(arrival.value) ? arrival.value : '';
       var b = valid(departure.value) ? departure.value : '';
-      if (a && !b && s > a && free(a, s)) set(a, s);
-      else set(s, '');
+      if (a && !b && s >= addDays(a, minNights(a)) && s <= maxDeparture() && free(a, s)) set(a, s);
+      else if (canArrive(s)) set(s, '');
       render(s);
     });
     clearBtn.addEventListener('click', function () { set('', ''); render(); });
@@ -426,6 +451,10 @@
           if (!valid(p.arrivo) || !valid(p.partenza)) return;
           for (var d = p.arrivo; d < p.partenza; d = addDays(d, 1)) booked[d] = true;
         });
+        last = monthStart(parse(lastNight()));
+        if (last < first) last = first;
+        arrival.max = lastNight();
+        departure.max = maxDeparture();
         view = valid(arrival.value) ? monthStart(parse(arrival.value)) : first;
         box.hidden = false;
         render();

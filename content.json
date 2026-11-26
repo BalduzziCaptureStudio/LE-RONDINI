@@ -101,31 +101,34 @@
         "Come previsto dalla legge italiana, all'arrivo è richiesto un documento d'identità valido per ogni ospite.",
         "All'inizio della via c'è un alimentari, raggiungibile a piedi (al ritorno c'è una bella salita, con le borse della spesa conviene l'auto).",
         "La strada per gli Spiazzi (7 km) è di montagna: in inverno gomme da neve o catene a bordo sono indispensabili.",
-        "Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00.",
-        "Per neonati e bambini piccoli: non abbiamo culla né seggiolone. In terrazza i bambini vanno sempre sorvegliati."
+        "Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00."
       ]
     },
     "calendar": {
       "label": "Calendario delle disponibilità",
       "title": "Scegli le date",
-      "hint": "Tocca il giorno di arrivo e poi quello di partenza.",
+      "hint": "Tocca il giorno di arrivo e poi quello di partenza. Soggiorno minimo 4 notti.",
       "legend": "= {high} € a notte · altri giorni {base} €",
       "prev": "Mese precedente",
       "next": "Mese successivo",
       "clear": "Cancella le date",
       "pickArrival": "Scegli il giorno di arrivo.",
-      "pickDeparture": "Ora scegli il giorno di partenza.",
+      "pickDeparture": "Ora scegli il giorno di partenza (minimo {n} notti).",
       "night": "1 notte",
       "nights": "{n} notti",
       "summary": "{nights}: {stay} € + pulizie {cleaning} € = {total} €",
       "perNight": "{price} € a notte",
       "booked": "occupato",
+      "closed": "non prenotabile",
+      "minError": "Il soggiorno minimo è di {n} notti.",
+      "until": "Al momento si può prenotare fino al {date}.",
       "bookedError": "Alcune notti scelte sono già occupate: scegli altre date.",
       "note": "Prezzo indicativo: ti confermiamo disponibilità e totale via email."
     },
     "enquiry": {
       "prices": [
-        "110 € a notte; 150 € a luglio e agosto, per il ponte di Sant'Ambrogio e per le feste natalizie (23 dicembre – 6 gennaio).",
+        "110 € a notte; 150 € per il ponte di Sant'Ambrogio e per le feste natalizie (23 dicembre – 6 gennaio).",
+        "Soggiorno minimo 4 notti (3 per il ponte di Sant'Ambrogio).",
         "Pulizie finali: 40 € fino a 4 ospiti, 60 € per 5 o 6 ospiti."
       ],
       "monthly": "Per affitti di mesi interi, scrivimi direttamente",
@@ -359,31 +362,34 @@
         "As required by Italian law, a valid ID is needed for every guest on arrival.",
         "There's a grocery shop at the start of the street, within walking distance (it's a steep walk back up, so with shopping bags the car is easier).",
         "The road up to Spiazzi (7 km) is a mountain road: in winter, snow tyres or chains are essential.",
-        "No parties or events. Smoking on the terrace only. Quiet hours 10pm–8am.",
-        "For babies and toddlers: we don't have a cot or a high chair. Children must always be supervised on the terrace."
+        "No parties or events. Smoking on the terrace only. Quiet hours 10pm–8am."
       ]
     },
     "calendar": {
       "label": "Availability calendar",
       "title": "Choose your dates",
-      "hint": "Tap your arrival day, then your departure day.",
+      "hint": "Tap your arrival day, then your departure day. Minimum stay 4 nights.",
       "legend": "= €{high} a night · other days €{base}",
       "prev": "Previous month",
       "next": "Next month",
       "clear": "Clear dates",
       "pickArrival": "Choose your arrival day.",
-      "pickDeparture": "Now choose your departure day.",
+      "pickDeparture": "Now choose your departure day (minimum {n} nights).",
       "night": "1 night",
       "nights": "{n} nights",
       "summary": "{nights}: €{stay} + cleaning €{cleaning} = €{total}",
       "perNight": "€{price} a night",
       "booked": "booked",
+      "closed": "not bookable",
+      "minError": "The minimum stay is {n} nights.",
+      "until": "Bookings are currently open until {date}.",
       "bookedError": "Some of the nights you chose are already booked: please pick other dates.",
       "note": "Estimated price: we'll confirm availability and the total by email."
     },
     "enquiry": {
       "prices": [
-        "€110 a night; €150 in July and August, for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January).",
+        "€110 a night; €150 for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January).",
+        "Minimum stay 4 nights (3 for the Sant'Ambrogio long weekend).",
         "Final cleaning: €40 for up to 4 guests, €60 for 5 or 6 guests."
       ],
       "monthly": "To rent for whole months, message me directly",
