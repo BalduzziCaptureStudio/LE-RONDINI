@@ -599,12 +599,12 @@ a:hover { color: var(--accent-dark); }
 .story__photo { background: var(--bg); border-radius: var(--radius-photo); }   /* stops the birds showing through the 85% photo */
 .story__photo img { display: block; width: min(100%, 20rem); height: auto; border-radius: var(--radius-photo); opacity: 0.85; filter: grayscale(1); }   /* whole portrait, black and white, softened into the page colour */
 .story__copy .eyebrow { margin-bottom: 0.75rem; }
-.story__copy .section__title { margin-bottom: 1.25rem; }
-.story__lead { max-width: 38rem; margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 4.8vw, 2rem); font-weight: 500; line-height: 1.32; }
-.story__text { max-width: 62ch; margin: 1.25rem 0 0; color: var(--text-muted); line-height: 1.7; }
-.story__swallow { max-width: 62ch; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+.story__copy .section__title { margin-bottom: 1.5rem; }
+.story__lead { max-width: 34rem; margin: 0; font-family: var(--font-serif); font-size: clamp(1.375rem, 4vw, 1.75rem); font-weight: 500; line-height: 1.4; }
+.story__text { max-width: 58ch; margin: 1.5rem 0 0; color: var(--text-muted); line-height: 1.7; }
+.story__swallow { max-width: 58ch; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line-strong); }
 .story__swallow .eyebrow { margin-bottom: 0.6rem; color: var(--accent-dark); }
-.story__swallow p { margin: 0; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.45; }
+.story__swallow p { margin: 0; color: var(--text-muted); line-height: 1.75; }
 @media (min-width: 900px) {
   .story__birds { right: -3%; bottom: auto; top: 50%; width: min(68rem, 80%); transform: translateY(-50%); }
   .story__layout { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(3rem, 7vw, 6rem); align-items: center; }
@@ -613,9 +613,15 @@ a:hover { color: var(--accent-dark); }
 
 /* 8. Enquiry ------------------------------------------------------------ */
 .enquiry__intro { max-width: 62ch; margin-bottom: 0.5rem; }
-.enquiry__prices { max-width: 36rem; margin: 0.75rem 0 2.5rem; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-.enquiry__prices li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
-.enquiry__prices a { color: var(--accent-dark); }
+.rates { max-width: 40rem; margin: 1.5rem 0 0.75rem; border-top: 1px solid var(--line-strong); }
+.rates__row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.rates dt { padding-top: 0.2rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.rates dd { margin: 0; }
+.rates__value { margin-right: 0.35rem; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
+.rates__note { font-size: 0.9375rem; color: var(--text-muted); }
+@media (max-width: 499px) { .rates__row { grid-template-columns: minmax(0, 1fr); } .rates__note { display: block; } }
+.rates__monthly { margin: 0 0 2.5rem; font-size: 0.9375rem; }
+.rates__monthly a { color: var(--accent-dark); }
 .enquiry__layout { display: grid; gap: 2.5rem; }
 @media (min-width: 900px) {
   .enquiry__layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 4rem; align-items: start; }

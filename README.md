@@ -35,7 +35,7 @@ The privacy text is a sensible starting point for a contact form, not legal advi
 - WhatsApp: `https://wa.me/61431798927` in `index.html`. To change the number, edit the digits
   after `wa.me/`, in international format with digits only (no `+`, no spaces).
 - Airbnb: removed from the site (not in use at the moment).
-- Prices: `content.json` → `hero.facts`, `enquiry.prices` (seasons, final cleaning) and `enquiry.monthly` (it + en), plus the same Italian text in `index.html`.
+- Prices: `content.json` → `hero.facts`, `enquiry.rates` (per night, minimum stay, final cleaning) and `enquiry.monthly` (it + en), plus the same Italian text in `index.html`.
 
 The WhatsApp message is pre-filled in the visitor's language. Change the wording in
 `content.json` → `contact.whatsappMessage`.
@@ -107,7 +107,7 @@ The calendar above the enquiry form reads **`calendario.json`**:
 
 The guest picks arrival and departure; the date fields fill in, and the form sends an extra field,
 `preventivo` (nights, guests and estimated total), in the e-mail notification. It is an estimate:
-the booking is confirmed only when you reply. The price lines next to the form (`enquiry.prices` in
+the booking is confirmed only when you reply. The price table next to the form (`enquiry.rates` in
 `content.json` and in `index.html`) must be kept in line with `calendario.json` by hand.
 
 ---

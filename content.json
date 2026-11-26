@@ -97,7 +97,7 @@
     "know": {
       "title": "Da sapere",
       "items": [
-        "All'arrivo verrete accolti di persona dal nostro referente in paese, che vi consegnerà le chiavi.",
+        "All'arrivo vi accoglie di persona Michele, il nostro property manager, che vi consegna le chiavi.",
         "Come previsto dalla legge italiana, all'arrivo è richiesto un documento d'identità valido per ogni ospite.",
         "All'inizio della via c'è un alimentari, raggiungibile a piedi (al ritorno c'è una bella salita, con le borse della spesa conviene l'auto).",
         "La strada per gli Spiazzi (7 km) è di montagna: in inverno gomme da neve o catene a bordo sono indispensabili.",
@@ -126,11 +126,23 @@
       "note": "Prezzo indicativo: ti confermiamo disponibilità e totale via email."
     },
     "enquiry": {
-      "prices": [
-        "110 € a notte; 150 € per il ponte di Sant'Ambrogio e per le feste natalizie (23 dicembre – 6 gennaio).",
-        "Soggiorno minimo 4 notti (3 per il ponte di Sant'Ambrogio).",
-        "Pulizie finali: 40 € fino a 4 ospiti, 60 € per 5 o 6 ospiti."
-      ],
+      "rates": {
+        "night": {
+          "label": "A notte",
+          "value": "110 €",
+          "note": "150 € per il ponte di Sant'Ambrogio e le feste natalizie (23 dicembre – 6 gennaio)"
+        },
+        "min": {
+          "label": "Soggiorno minimo",
+          "value": "4 notti",
+          "note": "3 per il ponte di Sant'Ambrogio"
+        },
+        "cleaning": {
+          "label": "Pulizie finali",
+          "value": "40 €",
+          "note": "60 € per 5 o 6 ospiti"
+        }
+      },
       "monthly": "Per affitti di mesi interi, scrivimi direttamente",
       "monthlyMessage": "Ciao Davide! Vorrei informazioni per affittare Le Rondini per uno o più mesi interi.",
       "title": "Richiedi disponibilità",
@@ -171,7 +183,7 @@
       "title": "La casa dove sono cresciuto",
       "paragraphs": [
         "Sono Davide. Ho rinnovato personalmente la casa e vorrei che continuasse a ospitare momenti dolci e spensierati, di unione e condivisione.",
-        "Oggi vivo in Australia e gestisco le prenotazioni. A Gromo, il nostro property manager si occupa della parte pratica."
+        "Oggi vivo in Australia e gestisco le prenotazioni. A Gromo, Michele, il nostro property manager, si occupa della parte pratica."
       ],
       "photoAlt": "Davide sorride davanti a un muro in pietra e a una porta in legno",
       "swallowTitle": "Perché Le Rondini",
@@ -186,7 +198,7 @@
     "privacy": {
       "title": "Informativa privacy",
       "paragraphs": [
-        "I dati che invii con il modulo (nome, email, telefono se indicato, date, numero di ospiti e messaggio) sono usati per rispondere alla tua richiesta e, se prenoti, per organizzare il soggiorno. Per la gestione pratica possiamo condividere i dati necessari con il nostro property manager. Non li vendiamo e non li usiamo per newsletter o pubblicità.",
+        "I dati che invii con il modulo (nome, email, telefono se indicato, date, numero di ospiti e messaggio) sono usati per rispondere alla tua richiesta e, se prenoti, per organizzare il soggiorno. Per la gestione pratica possiamo condividere i dati necessari con Michele, il nostro property manager. Non li vendiamo e non li usiamo per newsletter o pubblicità.",
         "Il modulo è gestito da Netlify, il servizio che ospita questo sito, che conserva i messaggi per nostro conto. Conserviamo i dati per 12 mesi dall'ultimo contatto.",
         "Titolare del trattamento: Davide Balduzzi, davide.balduzzi89@gmail.com. Puoi chiedere in qualsiasi momento di consultare, correggere o cancellare i tuoi dati scrivendo a questo indirizzo.",
         "Questo sito non usa cookie né strumenti di tracciamento: ricorda soltanto, nel tuo browser, la lingua che hai scelto. Se ci contatti tramite WhatsApp vale la sua informativa."
@@ -358,7 +370,7 @@
     "know": {
       "title": "Good to know",
       "items": [
-        "On arrival, our local contact will welcome you in person and hand over the keys.",
+        "On arrival, Michele, our property manager, welcomes you in person and hands over the keys.",
         "As required by Italian law, a valid ID is needed for every guest on arrival.",
         "There's a grocery shop at the start of the street, within walking distance (it's a steep walk back up, so with shopping bags the car is easier).",
         "The road up to Spiazzi (7 km) is a mountain road: in winter, snow tyres or chains are essential.",
@@ -387,11 +399,23 @@
       "note": "Estimated price: we'll confirm availability and the total by email."
     },
     "enquiry": {
-      "prices": [
-        "€110 a night; €150 for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January).",
-        "Minimum stay 4 nights (3 for the Sant'Ambrogio long weekend).",
-        "Final cleaning: €40 for up to 4 guests, €60 for 5 or 6 guests."
-      ],
+      "rates": {
+        "night": {
+          "label": "Per night",
+          "value": "€110",
+          "note": "€150 for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January)"
+        },
+        "min": {
+          "label": "Minimum stay",
+          "value": "4 nights",
+          "note": "3 for the Sant'Ambrogio long weekend"
+        },
+        "cleaning": {
+          "label": "Final cleaning",
+          "value": "€40",
+          "note": "€60 for 5 or 6 guests"
+        }
+      },
       "monthly": "To rent for whole months, message me directly",
       "monthlyMessage": "Hi Davide! I'd like to ask about renting Le Rondini for one or more whole months.",
       "title": "Check availability",
@@ -432,7 +456,7 @@
       "title": "The house I grew up in",
       "paragraphs": [
         "I'm Davide. I renovated the house myself, and I'd like it to keep hosting sweet, carefree moments of togetherness and sharing.",
-        "Today I live in Australia and look after the bookings. In Gromo, our property manager takes care of the practical side."
+        "Today I live in Australia and look after the bookings. In Gromo, Michele, our property manager, takes care of the practical side."
       ],
       "photoAlt": "Davide smiling in front of a stone wall and a wooden door",
       "swallowTitle": "Why Le Rondini",
@@ -447,7 +471,7 @@
     "privacy": {
       "title": "Privacy note",
       "paragraphs": [
-        "The details you send with the form (name, email, phone if given, dates, number of guests and message) are used to reply to your enquiry and, if you book, to arrange your stay. For the practical side we may share the necessary details with our property manager. We do not sell them or use them for newsletters or advertising.",
+        "The details you send with the form (name, email, phone if given, dates, number of guests and message) are used to reply to your enquiry and, if you book, to arrange your stay. For the practical side we may share the necessary details with Michele, our property manager. We do not sell them or use them for newsletters or advertising.",
         "The form is handled by Netlify, the service that hosts this website, which stores the messages on our behalf. We keep the data for 12 months after our last contact.",
         "Data controller: Davide Balduzzi, davide.balduzzi89@gmail.com. You can ask at any time to see, correct or delete your data by writing to this address.",
         "This website uses no cookies or tracking tools: it only remembers, in your browser, the language you chose. If you contact us via WhatsApp, its privacy policy applies."
