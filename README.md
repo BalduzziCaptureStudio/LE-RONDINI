@@ -114,7 +114,7 @@ the booking is confirmed only when you reply. The price lines next to the form (
 
 ## 3. Replacing photos
 
-The page currently uses `veranda.jpg` (hero) and, for the gallery (in page order), 01 = 0114 terrace,
+The page currently uses `WINTER/TO BE USED/verandasenzatenda.jpg` (hero, brightest tones slightly softened) and, for the gallery (in page order), 01 = 0114 terrace,
 19 = `_DSF0454` (the house's wisteria, right next to the terrace), 02 = 0116 living detail, 22 = 0104 (living room with the pellet stove),
 23 = 0109 (from the kitchen into the living room), 07 = 0108 (kitchen with the long table), 09 = 0110 (double
 bedroom). "Lo spazio" shows 10 = 0103 (twin bedroom) under the text and 06 = 0117 (bed detail) beside
