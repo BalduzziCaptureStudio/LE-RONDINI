@@ -52,12 +52,10 @@
     var meta = $('meta[name="description"]');
     if (desc && meta) meta.setAttribute('content', desc);
 
-    var waText = t('contact.whatsappMessage');
-    if (waText) {
-      $all('[data-whatsapp]').forEach(function (a) {
-        a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?text=' + encodeURIComponent(waText));
-      });
-    }
+    $all('[data-whatsapp]').forEach(function (a) {
+      var text = t(a.getAttribute('data-whatsapp') || 'contact.whatsappMessage');
+      if (text) a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?text=' + encodeURIComponent(text));
+    });
 
     $all('[data-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === next));
@@ -269,6 +267,172 @@
     });
   }
 
+  /* ---------- availability calendar (calendario.json) ----------
+     Picks arrival and departure, shows the nightly price and the booked nights,
+     fills the form's date fields and adds an estimate to the enquiry e-mail. */
+  function initCalendar() {
+    var box = $('[data-cal]');
+    var form = $('form[name="richiesta"]');
+    if (!box || !form || !window.fetch || !window.Intl || !window.matchMedia) return;
+    var arrival = form.elements.arrivo;
+    var departure = form.elements.partenza;
+    var guests = form.elements.ospiti;
+    var quote = form.elements.preventivo;
+    var cal = $('.cal', box);
+    var summary = $('.cal__summary', box);
+    var clearBtn = $('.cal__clear', box);
+    var legend = $('.cal__legend-text', box);
+    var wide = window.matchMedia('(min-width: 700px)');
+    var cfg = null;
+    var booked = {};
+    var today = isoDate(new Date());
+    var view = null;
+
+    function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+    function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return isoDate(d); }
+    function nights(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
+    function valid(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
+    function rate(s) {
+      var md = s.slice(5);
+      var high = (cfg.altaStagione || []).some(function (r) {
+        return r.dal <= r.al ? (md >= r.dal && md <= r.al) : (md >= r.dal || md <= r.al);
+      });
+      return high ? cfg.prezzi.alta : cfg.prezzi.base;
+    }
+    function free(a, b) {
+      for (var d = a; d < b; d = addDays(d, 1)) { if (booked[d]) return false; }
+      return true;
+    }
+    function stayCost(a, b) { var sum = 0; for (var d = a; d < b; d = addDays(d, 1)) sum += rate(d); return sum; }
+    function cleaning() { return (+guests.value || 2) >= 5 ? cfg.pulizie.da5ospiti : cfg.pulizie.finoA4ospiti; }
+    function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+    function fmt(d, opts) { var s = new Intl.DateTimeFormat(lang, opts).format(d); return s.charAt(0).toUpperCase() + s.slice(1); }
+    function monthStart(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+    function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+    var first = monthStart(new Date());
+    var last = addMonths(first, 17);
+
+    function nightsText(n) { return n === 1 ? t('calendar.night', '1 notte') : fill(t('calendar.nights', '{n} notti'), { n: n }); }
+
+    function update() {
+      var a = valid(arrival.value) ? arrival.value : '';
+      var b = valid(departure.value) ? departure.value : '';
+      var clash = a && b && b > a && !free(a, b);
+      arrival.setCustomValidity(clash ? t('calendar.bookedError', 'Alcune notti scelte sono già occupate: scegli altre date.') : '');
+      clearBtn.hidden = !a;
+      if (a && b && b > a && !clash) {
+        var n = nights(a, b), stay = stayCost(a, b), c = cleaning();
+        summary.textContent = fill(t('calendar.summary', '{nights}: {stay} € + pulizie {cleaning} € = {total} €'),
+          { nights: nightsText(n), stay: stay, cleaning: c, total: stay + c });
+        quote.value = n + (n === 1 ? ' notte' : ' notti') + ' dal ' + a + ' al ' + b + ', ' + guests.value + ' ospiti: ' +
+          stay + ' € + pulizie ' + c + ' € = ' + (stay + c) + ' € (stima dal calendario del sito)';
+      } else {
+        summary.textContent = clash ? t('calendar.bookedError', 'Alcune notti scelte sono già occupate: scegli altre date.')
+          : (a && !b ? t('calendar.pickDeparture', 'Ora scegli il giorno di partenza.') : t('calendar.pickArrival', 'Scegli il giorno di arrivo.'));
+        quote.value = '';
+      }
+    }
+
+    function dayButton(s, a, b) {
+      var past = s < today;
+      var isBooked = !!booked[s];
+      var picking = a && !b;
+      var asCheckout = picking && s > a && free(a, s);
+      var asArrival = !past && !isBooked;
+      var enabled = !past && (asArrival || asCheckout);
+      var cls = ['cal__day'];
+      if (isBooked) cls.push('is-booked');
+      if (s === today) cls.push('is-today');
+      if (rate(s) === cfg.prezzi.alta) cls.push('is-high');
+      if (s === a) cls.push('is-start');
+      if (s === b) cls.push('is-end');
+      if (a && b && s > a && s < b) cls.push('is-range');
+      var d = parse(s);
+      var label = fmt(d, { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' +
+        (isBooked ? t('calendar.booked', 'occupato') : fill(t('calendar.perNight', '{price} € a notte'), { price: rate(s) }));
+      var dot = '<span class="cal__dot" aria-hidden="true"></span>';   /* high-season nights get a small dot */
+      return '<button type="button" class="' + cls.join(' ') + '" data-date="' + s + '"' + (enabled ? '' : ' disabled') +
+        ' aria-pressed="' + (s === a || s === b) + '" aria-label="' + label.replace(/"/g, '&quot;') + '">' +
+        '<span class="cal__num">' + d.getDate() + '</span>' + dot + '</button>';
+    }
+
+    function monthHTML(m, a, b) {
+      var title = fmt(m, { month: 'long', year: 'numeric' });
+      var wd = new Intl.DateTimeFormat(lang, { weekday: 'narrow' });
+      var wl = new Intl.DateTimeFormat(lang, { weekday: 'long' });
+      var head = '';
+      for (var i = 0; i < 7; i++) { var w = new Date(2024, 0, 1 + i); head += '<th scope="col" abbr="' + wl.format(w) + '">' + wd.format(w) + '</th>'; }
+      var offset = (m.getDay() + 6) % 7;
+      var days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      var cells = '', col = 0;
+      for (var k = 0; k < offset; k++) { cells += '<td></td>'; col++; }
+      for (var day = 1; day <= days; day++) {
+        if (col === 7) { cells += '</tr><tr>'; col = 0; }
+        cells += '<td>' + dayButton(isoDate(new Date(m.getFullYear(), m.getMonth(), day)), a, b) + '</td>';
+        col++;
+      }
+      while (col < 7) { cells += '<td></td>'; col++; }
+      return '<div class="cal__month"><p class="cal__title">' + title + '</p><table><thead><tr>' + head +
+        '</tr></thead><tbody><tr>' + cells + '</tr></tbody></table></div>';
+    }
+
+    function render(keepFocus) {
+      var count = wide.matches ? 2 : 1;
+      if (view < first) view = first;
+      if (addMonths(view, count - 1) > last) view = addMonths(last, 1 - count);
+      var a = valid(arrival.value) ? arrival.value : '';
+      var b = valid(departure.value) && departure.value > a ? departure.value : '';
+      var html = '<div class="cal__nav">' +
+        '<button type="button" class="cal__prev" aria-label="' + t('calendar.prev', 'Mese precedente') + '"' + (view <= first ? ' disabled' : '') + '><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>' +
+        '<button type="button" class="cal__next" aria-label="' + t('calendar.next', 'Mese successivo') + '"' + (addMonths(view, count - 1) >= last ? ' disabled' : '') + '><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>' +
+        '</div><div class="cal__months">';
+      for (var i = 0; i < count; i++) html += monthHTML(addMonths(view, i), a, b);
+      cal.innerHTML = html + '</div>';
+      legend.textContent = fill(t('calendar.legend', '= {high} € a notte · altri giorni {base} €'), { high: cfg.prezzi.alta, base: cfg.prezzi.base });
+      if (keepFocus) { var f = $('[data-date="' + keepFocus + '"]', cal) || $('.' + keepFocus, cal); if (f && !f.disabled) f.focus(); }
+      update();
+    }
+
+    function set(a, b) {
+      arrival.value = a;
+      departure.value = b;
+      ['change'].forEach(function (ev) { arrival.dispatchEvent(new Event(ev)); departure.dispatchEvent(new Event(ev)); });
+    }
+
+    cal.addEventListener('click', function (e) {
+      var nav = e.target.closest('.cal__prev, .cal__next');
+      if (nav) { view = addMonths(view, nav.classList.contains('cal__prev') ? -1 : 1); render(nav.classList.contains('cal__prev') ? 'cal__prev' : 'cal__next'); return; }
+      var btn = e.target.closest('.cal__day');
+      if (!btn || btn.disabled) return;
+      var s = btn.getAttribute('data-date');
+      var a = valid(arrival.value) ? arrival.value : '';
+      var b = valid(departure.value) ? departure.value : '';
+      if (a && !b && s > a && free(a, s)) set(a, s);
+      else set(s, '');
+      render(s);
+    });
+    clearBtn.addEventListener('click', function () { set('', ''); render(); });
+    arrival.addEventListener('change', function () { render(); });
+    departure.addEventListener('change', function () { render(); });
+    guests.addEventListener('change', update);
+    if (wide.addEventListener) wide.addEventListener('change', function () { render(); });
+    listeners.push(function () { if (cfg) { $('.cal', box).setAttribute('aria-label', t('calendar.label', 'Calendario delle disponibilità')); render(); } });
+
+    fetch('calendario.json')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        cfg = data;
+        (cfg.occupato || []).forEach(function (p) {
+          if (!valid(p.arrivo) || !valid(p.partenza)) return;
+          for (var d = p.arrivo; d < p.partenza; d = addDays(d, 1)) booked[d] = true;
+        });
+        view = valid(arrival.value) ? monthStart(parse(arrival.value)) : first;
+        box.hidden = false;
+        render();
+      })
+      .catch(function () { /* no calendar: the date fields still work */ });
+  }
+
   /* ---------- privacy note + year ---------- */
   function initPrivacy() {
     var details = document.getElementById('privacy');
@@ -281,6 +445,27 @@
     openIfTarget();
   }
 
+  /* ---------- seasonal pop-up ---------- */
+  // Nothing is stored in the browser: once closed it stays closed until the page is reloaded.
+  function initPromo() {
+    var box = document.getElementById('promo');
+    if (!box || isoDate(new Date()) > box.getAttribute('data-until')) return;
+    var dismissed = false;
+    function close() { dismissed = true; box.hidden = true; }
+
+    var timer = window.setTimeout(function () { if (!dismissed) box.hidden = false; }, 4000);
+    function cancel() { window.clearTimeout(timer); close(); }
+
+    $('.promo__close', box).addEventListener('click', cancel);
+    $('a[data-whatsapp]', box).addEventListener('click', cancel);
+    // Never cover the enquiry form while someone is filling it in.
+    var form = $('form[name="richiesta"]');
+    if (form) form.addEventListener('focusin', cancel);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !box.hidden && !$('dialog[open]')) cancel();
+    });
+  }
+
   function initYear() {
     var y = String(new Date().getFullYear());
     $all('[data-year]').forEach(function (el) { el.textContent = y; });
@@ -290,6 +475,8 @@
   initReveal();
   initLightbox();
   initForm();
+  initCalendar();
   initPrivacy();
   initYear();
+  initPromo();
 })();

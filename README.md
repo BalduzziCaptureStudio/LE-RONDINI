@@ -24,7 +24,7 @@ Search the folder for `PLACEHOLDER` and replace each one:
 
 | Placeholder | Where | Replace with |
 |---|---|---|
-| `DOMAIN_PLACEHOLDER` | `index.html` (canonical, Open Graph, Twitter, JSON-LD), `robots.txt`, `sitemap.xml` | Your domain without `https://`, e.g. `lerondini-gromo.netlify.app` or `www.lerondinigromo.it` |
+| ~~`DOMAIN_PLACEHOLDER`~~ | done: `lerondinigromo.it` (Netlify's primary domain; www redirects to it) in `index.html`, `robots.txt`, `sitemap.xml` | If the domain changes, search for `lerondinigromo.it` and replace it |
 | `[PLACEHOLDER: …]` | Privacy note, in `content.json` (it + en) **and** `index.html` | Data controller name and email, retention period |
 
 Find & replace in any text editor (VS Code, BBEdit, TextEdit in plain-text mode) works fine.
@@ -34,7 +34,8 @@ The privacy text is a sensible starting point for a contact form, not legal advi
 
 - WhatsApp: `https://wa.me/61431798927` in `index.html`. To change the number, edit the digits
   after `wa.me/`, in international format with digits only (no `+`, no spaces).
-- Airbnb: `https://www.airbnb.it/h/le-rondini-gromo` in `index.html`.
+- Airbnb: removed from the site (not in use at the moment).
+- Prices: `content.json` → `hero.facts`, `enquiry.prices` (seasons, final cleaning) and `enquiry.monthly` (it + en), plus the same Italian text in `index.html`.
 
 The WhatsApp message is pre-filled in the visitor's language. Change the wording in
 `content.json` → `contact.whatsappMessage`.
@@ -56,7 +57,7 @@ Page title, description and the Facebook/WhatsApp link preview text are in the `
 languages are also in `content.json` → `meta`.
 
 The "Gromo" section (title, the line "Uno dei borghi più belli d'Italia", photo alt text and the three
-distances) is in `content.json` → `gromo`; the numbers (15 min, ~15 min, ~1h30) are in `index.html`.
+distances) is in `content.json` → `gromo`; the numbers (15 min, ~15 min, ~90 min) are in `index.html`.
 
 The "Nei dintorni" places ("I nostri consigli"): names, villages and links are in `index.html`
 (section 6); the short descriptions are in `content.json` → `nearby` (it + en). Map links are Google Maps searches.
@@ -72,23 +73,63 @@ Then open http://localhost:8000.
 
 ---
 
+### WhatsApp button and seasonal pop-up
+
+- The floating **WhatsApp** button is the `wa-float` link near the end of `index.html`.
+- The pop-up (`id="promo"`) appears 4 seconds after loading, **until the date in `data-until`
+  (8 December 2026, inclusive)**, then never again. It stores nothing in the browser, so it comes back
+  after a reload. For another occasion: change `data-until`, edit the texts in `content.json` →
+  `promo` (it + en) and in `index.html`, including the pre-filled message in its WhatsApp link.
+  To switch it off, delete the whole `promo` block or set a past date.
+
+---
+
+### The host's story
+
+The section before the enquiry form (photo + "La casa dove sono cresciuto") is in `content.json` →
+`story` (it + en) and in `index.html`. The photo is `images/davide.jpg/.webp` (800×1064, EXIF removed),
+made, uncropped, from `WINTER/TO BE USED/IMG_8057.jpg`.
+
+---
+
+### Availability calendar and prices
+
+The calendar above the enquiry form reads **`calendario.json`**:
+
+- `prezzi`: `base` (110) and `alta` (150), per night.
+- `altaStagione`: the nights charged at the high rate, every year, as month-day (`"07-01"` to `"08-31"` =
+  July and August; `"12-05"` to `"12-07"` = the Sant'Ambrogio long weekend; `"12-23"` to `"01-06"` =
+  Christmas holidays). Both ends are included.
+- `pulizie`: final cleaning, 40 € up to 4 guests, 60 € for 5–6.
+- `occupato`: **add one line per booking**, e.g.
+  `{ "arrivo": "2026-12-24", "partenza": "2026-12-27" }` (the departure night stays free for the next
+  guest). Then commit and push: Netlify republishes and the dates show as booked.
+
+The guest picks arrival and departure; the date fields fill in, and the form sends an extra field,
+`preventivo` (nights, guests and estimated total), in the e-mail notification. It is an estimate:
+the booking is confirmed only when you reply. The price lines next to the form (`enquiry.prices` in
+`content.json` and in `index.html`) must be kept in line with `calendario.json` by hand.
+
+---
+
 ## 3. Replacing photos
 
 The page currently uses `veranda.jpg` (hero) and, for the gallery (in page order), 01 = 0114 terrace,
-19 = `_DSF0454` (the house's wisteria, right next to the terrace), 02 = 0116 living detail, 11 = 0115 bathroom, 03 = 0102,
-04 = 0007, 05 = 0106 (living room), 07 = 0108 (kitchen with the long table), 09 = 0110 (double
+19 = `_DSF0454` (the house's wisteria, right next to the terrace), 02 = 0116 living detail, 22 = 0104 (living room with the pellet stove),
+23 = 0109 (from the kitchen into the living room), 07 = 0108 (kitchen with the long table), 09 = 0110 (double
 bedroom). "Lo spazio" shows 10 = 0103 (twin bedroom) under the text and 06 = 0117 (bed detail) beside
 it; they are not in the gallery, so nothing appears twice. The aerial shot of the medieval village
-(12, from the video still) is the photo of the "Gromo" section. Photo 08 (kitchen corner) was removed;
-its number is not reused.
+(12, from the video still) is the photo of the "Gromo" section. 11 = 0115 (bathroom) comes last. Photos 03, 04, 05 (old living room shots) and 08 (kitchen corner)
+were removed; their numbers are not reused.
 
 The "Nei dintorni" section uses 13–18, 20 and 21: the "Inverno" card shows 20 (`_DSF5062`), the
 "Estate" card 14 (`_DSF0430`, no snow), and the grid below 13, 16, 15, 18, 17, 21 (`_DSF0424`,
 `_DSF0441`, `_DSF0433`, `_DSF0436`, `_DSF0420`, and 21 = `BALDUZZI-CAPTURE0026`, the fisherman). The
 first grid tile is shown large. The originals of 13–20 were moved to `foto-aggiunte/`, next to the site folder, so they
 aren't published.
-The floor plan ("La pianta") is its own section: the title, the "where you sleep" legend and the plan
-labels are in `content.json` → `planband` and `space.plan`.
+The floor plan ("La pianta") is its own section (colours in `styles.css` under "5a"). The rooms carry
+numbered dots 1–6 that match the numbered list next to it (`content.json` → `planband.legend`); if you
+reorder that list, move the numbers in the plan (`plan__marker`) too.
 
 Don't put original photos inside the site folder: everything in it gets published, including the
 GPS position stored in camera files. Use the script, which writes clean copies into `images/`.

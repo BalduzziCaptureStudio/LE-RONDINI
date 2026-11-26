@@ -26,7 +26,7 @@
   --bg-alt: #ece7de;
   --surface: #ffffff;
   --text: #1c2420;
-  --text-muted: #525b56;
+  --text-muted: #454d48;
   --line: #d6cfc2;
   --line-strong: #7a827d;
   --accent: #0e6241;          /* deep green of the terrace awning */
@@ -51,7 +51,7 @@
   --gutter: 1.25rem;
   --g-gap: 4px;
   --radius: 2px;
-  --section-y: clamp(4rem, 12vw, 8rem);
+  --section-y: clamp(3.25rem, 8vw, 5.5rem);
   --header-h: 3.5rem;
   --radius-photo: 8px;       /* soft photo corners */
 }
@@ -78,9 +78,10 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.65;
+  font-variant-numeric: lining-nums;   /* "150", not old-style figures, also in the serif */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -240,20 +241,25 @@ a:hover { color: var(--accent-dark); }
   text-transform: uppercase;
   color: var(--text-muted);
 }
+.hero__promise { margin: 0.5rem 0 0; max-width: 34rem; font-family: var(--font-serif); font-size: clamp(1.5rem, 5.5vw, 2rem); font-weight: 500; line-height: 1.22; }
+.hero__facts { margin: 0; font-weight: 500; color: var(--accent-dark); }
 .hero__cta { margin-top: 0.9rem; width: 100%; }
 
 @media (min-width: 700px) {
   .hero__media { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
   .hero__media img { border-radius: var(--radius-photo); }
   .hero__body {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "title subtitle" "title cta";
+    grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
+    grid-template-areas: "title subtitle" "title facts" "title cta" "promise birds";
     align-items: end;
     column-gap: 3rem;
     padding-block: 2.25rem 0;
   }
   .hero__title { grid-area: title; }
   .hero__subtitle { grid-area: subtitle; justify-self: end; }
+  .hero__promise { grid-area: promise; max-width: 46rem; margin-top: 1.25rem; }
+  .hero__facts { grid-area: facts; justify-self: end; }
+  .hero__swallows { grid-area: birds; align-self: center; justify-self: end; width: min(100%, 22rem); margin-top: 1.25rem; }
   .hero__cta { grid-area: cta; width: auto; justify-self: end; margin-top: 0.5rem; }
 }
 
@@ -267,38 +273,15 @@ a:hover { color: var(--accent-dark); }
 }
 .eyebrow { margin-bottom: 1.25rem; }
 
-/* 2. Intro -------------------------------------------------------------- */
-/* The painted swallows: the wall was flattened to white in the image file, and
-   "multiply" lets the page colour show through, like watercolour on paper.
-   The container's own background keeps this working during the fade-in. */
-.intro__layout { display: grid; gap: 1.25rem; background: var(--bg); }
-.intro__swallows {
-  width: min(80%, 22rem);
-  justify-self: end;
-  margin-top: -1.5rem;
-}
-.intro__swallows img { width: 100%; height: auto; mix-blend-mode: multiply; }
-@media (min-width: 900px) {
-  .intro__layout {
-    grid-template-columns: minmax(0, 44rem) minmax(0, 1fr);
-    align-items: center;
-    column-gap: clamp(2rem, 5vw, 5rem);
-  }
-  .intro__swallows { order: 2; width: 100%; max-width: 32rem; justify-self: center; margin-top: 0; }
-}
-.intro__text {
-  max-width: 44rem;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 4.8vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.32;
-}
+/* 2. The painted swallows, in the opening: the wall was flattened to white in the image
+   file, and "multiply" lets the page colour show through, like watercolour on paper. */
+.hero__swallows { width: min(75%, 20rem); justify-self: end; margin-top: 0.5rem; }
+.hero__swallows img { width: 100%; height: auto; mix-blend-mode: multiply; }
 
 /* 3. Highlights --------------------------------------------------------- */
 .highlights__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   column-gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -307,17 +290,17 @@ a:hover { color: var(--accent-dark); }
 }
 .highlights__list li {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem 0 1.4rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
-  font-size: 1rem;
   line-height: 1.4;
 }
-.highlights__list .icon { width: 1.75rem; height: 1.75rem; color: var(--accent); }
+.highlights__list .icon { width: 1.5rem; height: 1.5rem; color: var(--accent); }
+@media (min-width: 700px) { .highlights__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; } }
 @media (min-width: 900px) {
   .highlights__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3rem; }
-  .highlights__list li { flex-direction: row; align-items: center; gap: 1rem; font-size: 1.0625rem; }
+  .highlights__list li { padding: 1.1rem 0; }
 }
 
 /* 4. Gallery ------------------------------------------------------------ */
@@ -338,6 +321,7 @@ a:hover { color: var(--accent-dark); }
 .g::before { content: ""; display: block; padding-top: calc(100% / var(--ra)); }
 .g > .g__link { position: absolute; inset: 0; }
 @media (max-width: 899px) { .g--full-sm { grid-column: span 2; --ra: 1.5; } }   /* phones only */
+@media (max-width: 899px) { .g--m1 { order: 1; } .g--m2 { order: 2; } .g--m3 { order: 3; } }   /* phones: stove first, bathroom last, no gaps */
 .r-land { --r: 1.4995; }   /* photo shapes (width / height); the CSP forbids inline styles, so these are classes */
 .r-43 { --r: 1.3333; }
 .r-sq { --r: 1; }
@@ -369,42 +353,49 @@ a:hover { color: var(--accent-dark); }
 /* 5. The space + floor plan --------------------------------------------- */
 /* Lo spazio: text + twin room on the left, the bed detail on the right (both open in the lightbox) */
 .space__layout { display: grid; gap: 2.5rem; }
-.space__text p { max-width: 36rem; }
+.space__text p { max-width: 62ch; }
 .space__photo .g__link { height: auto; }
 .space__photo img { width: 100%; height: auto; }
 .space__photo--small { margin-top: 2rem; }
-.space__photo--side { width: 75%; justify-self: end; }
+.space__photo--side { width: 52%; justify-self: end; margin-top: -1.25rem; }
 @media (min-width: 900px) {
   .space__layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    align-items: center;
     column-gap: clamp(3rem, 8vw, 8rem);
   }
   .space__photo--small { width: min(100%, 26rem); margin-top: 3rem; }
-  .space__photo--side { width: 100%; }
+  .space__photo--side { width: 100%; margin-top: 0; }
 }
 
-/* 5a. Floor plan band: darker background, "where you sleep" legend + the plan */
+/* 5a. Floor plan band: numbered list + the plan with matching numbered dots */
 .planband__layout { display: grid; gap: 2.5rem; align-items: center; }
 .planband__lead { max-width: 28rem; margin-bottom: 1.75rem; }
-.legend { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.legend { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); counter-reset: legend; }
 .legend li {
   display: grid;
   gap: 0.15rem;
-  padding: 0.9rem 0 0.9rem 2.1rem;
+  padding: 0.8rem 0 0.8rem 2.75rem;
   position: relative;
   border-bottom: 1px solid var(--line);
+  counter-increment: legend;
 }
-.legend li::before {                /* same tint as beds and terrace on the plan */
-  content: "";
+.legend li::before {                /* same black numbered dot as on the plan */
+  content: counter(legend);
   position: absolute;
   left: 0;
-  top: 1.2rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  background: var(--accent-tint);
-  border: 2px solid var(--plan-wall);
-  border-radius: 2px;
+  top: 0.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: var(--plan-ink);
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
 }
 .legend__name { font-weight: 500; }
 .legend__desc { color: var(--text-muted); font-size: 0.9375rem; }
@@ -413,62 +404,42 @@ a:hover { color: var(--accent-dark); }
   .planband__layout { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); column-gap: clamp(3rem, 8vw, 7rem); }
   .plan { max-width: 44rem; justify-self: center; width: 100%; }
 }
-.plan__svg { width: 100%; height: auto; }
-.plan__terrace { fill: var(--accent-tint); }
-.plan__parapet { fill: none; stroke: var(--plan-wall); stroke-width: 10; stroke-linejoin: miter; }
-.plan__wall { fill: var(--plan-wall); }
-.plan__other { fill: var(--plan-other); }
-.plan__room path, .plan__window path { fill: var(--plan-room); }
-.plan__line path { fill: none; stroke: var(--plan-wall); stroke-width: 3; }
-.plan__label text {
-  fill: var(--text);
-  font-family: var(--font-sans);
-  font-size: 50px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-anchor: middle;
-  text-transform: uppercase;
-}
-.plan__label .plan__label--sm { font-size: 34px; }
-.plan__label .plan__label--lg {
-  font-family: var(--font-serif);
-  font-size: 84px;
-  font-style: italic;
-  letter-spacing: 0;
-  text-transform: none;
-  fill: var(--accent-dark);
-}
-.plan__label .plan__label--muted { font-size: 30px; fill: var(--text-muted); }
-.plan__label .plan__note {
-  font-size: 40px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  fill: var(--accent-dark);
-}
-/* sleeping places are tinted green; other furniture is outlined only */
-.plan__bed rect, .plan__furniture rect, .plan__fixture rect { stroke: var(--plan-wall); stroke-width: 3; }
-.plan__bed rect { fill: var(--accent-tint); }
-.plan__bed .plan__pillow, .plan__furniture rect { fill: var(--plan-room); }
+.planband { --plan-ink: #1f2421; }
+.plan__svg { display: block; width: 100%; height: auto; }
+.plan__terrace { fill: #e9e4d8; }
+.plan__parapet { fill: none; stroke: #7a786e; stroke-width: 10; stroke-linejoin: miter; }
+.plan__wall { fill: #5f605a; }
+.plan__room path, .plan__window path, .plan__space { fill: #fdfcf9; }
+.plan__line path { fill: none; stroke: #6b706a; stroke-width: 2.5; }
+/* sleeping places tinted sage; other furniture is outlined only */
+.plan__bed rect, .plan__furniture rect, .plan__fixture rect { stroke: #6b706a; stroke-width: 2.5; }
+.plan__bed rect { fill: #d3dfc4; }
+.plan__bed .plan__pillow, .plan__furniture rect { fill: #fdfcf9; }
 .plan__fixture rect { fill: none; }
 .plan__bed path, .plan__furniture path, .plan__fixture path,
-.plan__fixture circle { fill: none; stroke: var(--plan-wall); stroke-width: 3; }
-.plan__furniture circle, .plan__furniture ellipse { fill: var(--plan-room); stroke: var(--plan-wall); stroke-width: 3; }
-.plan__space { fill: var(--plan-room); }
-.plan__label .plan__label--xs { font-size: 30px; }
-.plan__label .plan__tiny {
-  font-size: 30px;
+.plan__fixture circle { fill: none; stroke: #6b706a; stroke-width: 2.5; }
+.plan__furniture circle, .plan__furniture ellipse { fill: #fdfcf9; stroke: #6b706a; stroke-width: 2.5; }
+.plan__label text {
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 28px;
   font-weight: 400;
   letter-spacing: 0.02em;
-  text-transform: none;
+  text-anchor: middle;
 }
-@media (max-width: 699px) {
-  /* a little wider than the text column on phones, so labels stay legible */
-  .plan__svg { width: calc(100% + var(--gutter)); max-width: none; margin-inline: calc(-0.5 * var(--gutter)); }
+.plan__label .plan__label--muted { font-size: 30px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.plan__marker circle { fill: var(--plan-ink); stroke: #fff; stroke-width: 5; }
+.plan__marker text {
+  fill: #fff;
+  font-family: var(--font-sans);
+  font-size: 38px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 .plan figcaption {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--text-muted);
 }
 
@@ -483,7 +454,7 @@ a:hover { color: var(--accent-dark); }
   max-width: 44rem;
   margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 4.8vw, 2.25rem);
+  font-size: clamp(1.5rem, 4.8vw, 2rem);
   font-weight: 500;
   line-height: 1.3;
 }
@@ -512,7 +483,7 @@ a:hover { color: var(--accent-dark); }
   line-height: 1;
   color: var(--accent-dark);
 }
-.gromo__label { font-size: 1rem; line-height: 1.4; }
+.gromo__label { font-size: 1.125rem; line-height: 1.4; }
 @media (min-width: 700px) {
   .gromo__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; margin-top: 2rem; border-bottom: 1px solid var(--line); }
   .gromo__facts li { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.5rem 0; border-bottom: 0; }
@@ -526,7 +497,7 @@ a:hover { color: var(--accent-dark); }
 .season__photo--low img { object-position: 50% 75%; } /* keep the people by the river in frame */
 .season__body { padding: 1.5rem 1.5rem 1.75rem; }
 .season .icon { color: var(--accent); }
-.season h3 { font-size: 2.125rem; margin: 1rem 0 0.75rem; }
+.season h3 { font-size: 2rem; margin: 1rem 0 0.75rem; }
 .season p { margin: 0; }
 
 .seasons__photos {
@@ -539,7 +510,7 @@ a:hover { color: var(--accent-dark); }
 }
 .seasons__photos .g__link { aspect-ratio: 1 / 1; }
 .seasons__photos li:first-child { grid-column: span 2; }           /* the large tile */
-.seasons__photos li:first-child .g__link { height: auto; }
+.seasons__photos li:first-child .g__link { height: auto; aspect-ratio: 3 / 2; }
 .seasons__photos li:last-child { grid-column: span 2; }            /* phones: the fisherman fills the last row */
 .seasons__photos li:last-child .g__link { aspect-ratio: 3 / 2; }
 .seasons__photos li:last-child img { object-position: 56% 50%; }  /* keep him in frame when cropped square */
@@ -547,13 +518,13 @@ a:hover { color: var(--accent-dark); }
 @media (min-width: 700px) {
   .seasons__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
   .season__body { padding: 2rem 2.25rem 2.25rem; }
+  .season .g__link { aspect-ratio: 3 / 2; }
   .seasons__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-  .seasons__photos li:first-child { grid-row: span 2; }
-  .seasons__photos li:last-child { grid-column: auto; }
-  .seasons__photos li:last-child .g__link { aspect-ratio: 1 / 1; }
+  .seasons__photos li:first-child, .seasons__photos li:last-child { grid-column: auto; }
+  .seasons__photos .g__link, .seasons__photos li:last-child .g__link { aspect-ratio: 3 / 2; }
 }
 
-.nearby__title { font-size: clamp(2rem, 5vw, 2.75rem); margin: clamp(3.5rem, 8vw, 5.5rem) 0 1.5rem; }
+.nearby__title { font-size: clamp(2rem, 5vw, 2.75rem); margin: clamp(2.75rem, 6vw, 4rem) 0 1.25rem; }
 .nearby__list {
   display: grid;
   margin: 0;
@@ -570,8 +541,8 @@ a:hover { color: var(--accent-dark); }
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.place__name { font-size: clamp(1.75rem, 4.5vw, 2.125rem); margin-bottom: 0.4rem; }
-.place__note { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+.place__name { font-size: clamp(1.75rem, 4.5vw, 2rem); margin-bottom: 0.4rem; }
+.place__note { margin: 0; font-size: 1rem; color: var(--text-muted); }
 @media (min-width: 900px) {
   .nearby__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3rem; border-bottom: 1px solid var(--line); }
   .place { border-bottom: 0; padding-bottom: 1.5rem; }
@@ -606,8 +577,31 @@ a:hover { color: var(--accent-dark); }
   .know__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; }
 }
 
+/* 7b. The host's story -------------------------------------------------- */
+.story { position: relative; overflow: hidden; isolation: isolate; background: var(--bg); }
+.story__birds { position: absolute; right: -12%; bottom: 1rem; width: 125%; opacity: 0.22; pointer-events: none; mix-blend-mode: multiply; }   /* multiply: their white paper disappears */
+.story__birds img { display: block; width: 100%; height: auto; }
+.story__layout { position: relative; z-index: 1; display: grid; gap: 2rem; justify-items: start; }
+.story__photo { background: var(--bg); border-radius: var(--radius-photo); }   /* stops the birds showing through the 85% photo */
+.story__photo img { display: block; width: min(100%, 20rem); height: auto; border-radius: var(--radius-photo); opacity: 0.85; filter: grayscale(1); }   /* whole portrait, black and white, softened into the page colour */
+.story__copy .eyebrow { margin-bottom: 0.75rem; }
+.story__copy .section__title { margin-bottom: 1.25rem; }
+.story__lead { max-width: 38rem; margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 4.8vw, 2rem); font-weight: 500; line-height: 1.32; }
+.story__text { max-width: 62ch; margin: 1.25rem 0 0; color: var(--text-muted); line-height: 1.7; }
+.story__swallow { max-width: 62ch; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+.story__swallow .eyebrow { margin-bottom: 0.6rem; color: var(--accent-dark); }
+.story__swallow p { margin: 0; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.45; }
+@media (min-width: 900px) {
+  .story__birds { right: -3%; bottom: auto; top: 50%; width: min(68rem, 80%); transform: translateY(-50%); }
+  .story__layout { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(3rem, 7vw, 6rem); align-items: center; }
+  .story__photo img { width: 22rem; }
+}
+
 /* 8. Enquiry ------------------------------------------------------------ */
-.enquiry__intro { max-width: 36rem; margin-bottom: 2.5rem; }
+.enquiry__intro { max-width: 62ch; margin-bottom: 0.5rem; }
+.enquiry__prices { max-width: 36rem; margin: 0.75rem 0 2.5rem; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.enquiry__prices li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.enquiry__prices a { color: var(--accent-dark); }
 .enquiry__layout { display: grid; gap: 2.5rem; }
 @media (min-width: 900px) {
   .enquiry__layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
@@ -615,8 +609,8 @@ a:hover { color: var(--accent-dark); }
 
 .form { display: grid; gap: 1.25rem; }
 .form__hp { display: none; }
-.form__note { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
-.field { display: grid; gap: 0.4rem; }
+.form__note { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .field label { font-size: 0.9375rem; font-weight: 500; }
 .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 
@@ -677,14 +671,8 @@ a:hover { color: var(--accent-dark); }
 .form-success:focus-visible { outline: 3px solid var(--focus); }
 
 .contact-alt { padding: 2rem 1.5rem; background: var(--bg); }
-.contact-alt h3 { font-size: 1.75rem; margin-bottom: 1.25rem; }
-.contact-alt__airbnb-intro {
-  margin: 2rem 0 0.25rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
-  color: var(--text-muted);
-}
+.contact-alt h3 { font-size: 2rem; margin-bottom: 1.25rem; }
+.contact-alt__note { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--text-muted); }
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -694,19 +682,62 @@ a:hover { color: var(--accent-dark); }
 }
 .link-arrow .icon { width: 1.1rem; height: 1.1rem; }
 
+/* Availability calendar (Airbnb-like): arrival and departure, nightly price under each day */
+.cal-field { gap: 0.5rem; }
+.cal-field__label { margin: 0; font-size: 0.9375rem; font-weight: 500; }
+.cal-field__hint { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+.cal { position: relative; margin-top: 0.25rem; padding: 0.9rem 0.75rem 0.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.cal__nav { position: absolute; top: 0.55rem; left: 0.6rem; right: 0.6rem; display: flex; justify-content: space-between; pointer-events: none; }
+.cal__nav button {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text);
+  cursor: pointer; pointer-events: auto;
+}
+.cal__nav button:hover:not(:disabled) { border-color: var(--text); }
+.cal__nav button:disabled { opacity: 0.35; cursor: default; }
+.cal__nav .icon { width: 1.1rem; height: 1.1rem; }
+.cal__months { display: grid; gap: 1.5rem; }
+@media (min-width: 700px) { .cal__months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; } .cal { padding-inline: 1.25rem; } }
+.cal__title { margin: 0.45rem 0 0.75rem; text-align: center; font-weight: 500; }
+.cal table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cal th { padding-bottom: 0.35rem; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
+.cal td { padding: 1px 0; }
+.cal__day {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: 2.6rem; padding: 0; border: 0; border-radius: 10px;
+  background: transparent; color: var(--text); font: inherit; line-height: 1.1; cursor: pointer;
+}
+.cal__num { font-size: 0.9375rem; font-weight: 500; }
+.cal__dot { display: block; width: 5px; height: 5px; margin-top: 3px; border-radius: 50%; background: transparent; }
+.cal__day.is-high:not(:disabled) .cal__dot { background: var(--accent); }
+.cal__legend .cal__dot { display: inline-block; margin: 0 0.15rem 0.1rem 0; vertical-align: middle; background: var(--accent); }
+.cal__legend { margin: 0.1rem 0 0; font-size: 0.9375rem; color: var(--text-muted); }
+.cal__day:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--text); }
+.cal__day:disabled { cursor: default; color: #aaa79f; }
+.cal__day.is-booked .cal__num { text-decoration: line-through; }
+.cal__day.is-today { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cal__day.is-range { background: var(--accent-tint); border-radius: 0; }
+.cal__day.is-start, .cal__day.is-end { background: var(--accent); color: var(--on-accent); }
+.cal__day.is-start .cal__dot, .cal__day.is-end .cal__dot { background: var(--on-accent) !important; }
+.cal__day:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.cal__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.35rem; }
+.cal__summary { margin: 0; font-weight: 500; }
+.cal__clear { padding: 0.5rem 0; border: 0; background: none; color: var(--accent-dark); font: inherit; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.cal__note { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+
 /* 9. Footer ------------------------------------------------------------- */
 .site-footer {
-  padding-block: 3rem 2.5rem;
+  padding-block: 3rem calc(6rem + env(safe-area-inset-bottom));   /* room for the floating WhatsApp button */
   background: var(--footer-bg);
   color: var(--footer-text);
   font-size: 0.9375rem;
 }
 .site-footer__inner { display: grid; gap: 0.35rem; }
 .site-footer p { margin: 0; }
-.site-footer__brand { font-family: var(--font-serif); font-size: 1.625rem; line-height: 1.2; }
+.site-footer__brand { font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.2; }
 .site-footer__legal { letter-spacing: 0.02em; }
 .nowrap { white-space: nowrap; }
-.site-footer__copy { margin-top: 1rem !important; color: var(--footer-muted); font-size: 0.875rem; }
+.site-footer__copy { margin-top: 1rem !important; color: var(--footer-muted); font-size: 0.9375rem; }
 .site-footer :focus-visible { outline-color: var(--footer-text); }
 .privacy { margin-top: 0.75rem; }
 .privacy summary {
@@ -724,8 +755,79 @@ a:hover { color: var(--accent-dark); }
 .privacy summary::-webkit-details-marker { display: none; }
 .privacy summary::after { content: "+"; text-decoration: none; display: inline-block; }
 .privacy[open] summary::after { content: "−"; }
-.privacy__body { max-width: 44rem; padding-block: 0.25rem 0.5rem; color: var(--footer-muted); }
+.privacy__body { max-width: 62ch; padding-block: 0.25rem 0.5rem; color: var(--footer-muted); }
 .privacy__body p + p { margin-top: 0.75em; }
+
+/* Floating WhatsApp button + seasonal pop-up ----------------------------- */
+.wa-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.25rem 0 1.05rem;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgb(28 36 32 / 0.28);
+}
+.wa-float:hover { background: var(--accent-dark); color: var(--on-accent); }
+.wa-float .icon { width: 1.5rem; height: 1.5rem; }
+/* on phones, get out of the way while someone is typing in the form */
+@media (max-width: 699px) {
+  html:has(form[name="richiesta"] :is(input, select, textarea):focus) .wa-float { display: none; }
+}
+.promo {
+  position: fixed;
+  left: 1rem;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  z-index: 91;
+  padding: 1.25rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 14px 40px rgb(28 36 32 / 0.25);
+}
+@media (min-width: 700px) { .promo { left: auto; width: 23rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .promo { animation: promo-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes promo-in { from { opacity: 0; transform: translateY(14px); } }
+.promo p { margin: 0; }
+.promo__eyebrow { padding-right: 2.75rem; color: var(--accent); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.promo__title { padding-right: 2rem; margin-top: 0.25rem !important; font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.15; }
+.promo__text { margin: 0.5rem 0 0.5rem !important; font-size: 1rem; line-height: 1.45; }
+.promo__price { margin: 0 0 1rem !important; font-weight: 500; color: var(--accent-dark); }
+.promo__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.promo__close .icon { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 699px) {
+  .wa-float { width: 3.5rem; height: 3.5rem; min-height: 0; padding: 0; justify-content: center; }
+  .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wa-float .icon { width: 1.6rem; height: 1.6rem; }
+  .promo { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+@media print { .wa-float, .promo { display: none !important; } }
 
 /* Lightbox -------------------------------------------------------------- */
 .lightbox {

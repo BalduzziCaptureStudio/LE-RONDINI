@@ -9,23 +9,27 @@
       "langGroup": "Lingua"
     },
     "hero": {
+      "promise": "In uno dei borghi più belli d'Italia, una casa di 150 m² con una terrazza privata di 50 m² sulle montagne, unica nel paese. Spazio per ritrovarsi, in famiglia o tra amici, d'estate come d'inverno.",
+      "facts": "Fino a 6 ospiti · da 110 € a notte, pulizie escluse",
       "subtitle": "Gromo · Alta Val Seriana",
       "cta": "Richiedi disponibilità",
       "alt": "La terrazza privata sotto la tenda verde, con un tavolo apparecchiato, il giardino fiorito e le montagne sullo sfondo"
-    },
-    "intro": {
-      "label": "La casa",
-      "text": "Ampio appartamento di 150 m² a Gromo, a 15 minuti a piedi dal borgo medievale, uno dei borghi più belli d'Italia, con una terrazza panoramica privata di 50 m² affacciata sulla valle e sulle montagne — unica nel paese. Due camere, divano letto in salotto, cucina attrezzata con lavastoviglie, lavatrice e riscaldamento autonomo. Parcheggio gratuito."
     },
     "highlights": {
       "title": "In breve",
       "items": [
         "150 m²",
-        "Terrazza panoramica privata di 50 m²",
+        "Veranda aperta con vista panoramica, 50 m²",
         "Fino a 6 ospiti · 2 camere + divano letto",
         "Piste degli Spiazzi di Gromo a circa 15 min d'auto",
         "Parcheggio gratuito",
-        "Riscaldamento autonomo"
+        "Riscaldamento autonomo a gas + stufa a pellet (ti mostriamo noi come usarla)",
+        "Cucina completa",
+        "Lavatrice, lavastoviglie e microonde",
+        "TV con Chromecast",
+        "Wi-Fi",
+        "Cambio lenzuola e asciugamani",
+        "Check-in flessibile"
       ]
     },
     "gallery": {
@@ -35,18 +39,17 @@
         "Il glicine in fiore sulla facciata",
         "Dettaglio del soggiorno: tavolino in vetro con una bottiglia e due calici",
         "La camera matrimoniale con le lampade da comodino accese",
-        "Il soggiorno con i divani bianchi, il tavolino in vetro e la TV",
-        "Il soggiorno luminoso con parquet, divani bianchi e tappeto",
-        "Il soggiorno con la porta in legno e i divani bianchi",
+        "Dalla cucina verso il soggiorno, con il grande tavolo in legno",
         "La cucina con il grande tavolo in legno e le sedie intagliate",
+        "Il soggiorno con la stufa a pellet, il divano bianco e la TV",
         "Il bagno con lavabo e box doccia"
       ]
     },
     "space": {
       "title": "Lo spazio",
       "paragraphs": [
-        "Le Rondini è una casa di montagna luminosa e spaziosa: un grande soggiorno con divano letto, una camera matrimoniale grande e una camera con due letti singoli e soffitto a volte. Il vero gioiello è la terrazza di 50 m², ideale per colazioni al sole e cene al tramonto con vista sulla montagna. Riscaldamento autonomo per stare al caldo tutto l'inverno.",
-        "Ideale per famiglie e gruppi di amici rispettosi: in inverno le piste degli Spiazzi di Gromo sono a circa 15 minuti d'auto. In estate sentieri, borgo medievale e Cascate del Serio sono facilmente raggiungibili."
+        "Una casa di montagna luminosa, con perlinato bianco e parquet. La camera matrimoniale è ampia e si affaccia sulla terrazza; quella con i due letti singoli ha il soffitto a volte. In soggiorno, il divano letto e la stufa a pellet per le sere d'inverno.",
+        "La terrazza è il cuore della casa: colazioni al sole e cene al tramonto, con la valle davanti. Ideale per famiglie e gruppi di amici rispettosi."
       ],
       "plan": {
         "title": "Planimetria di Le Rondini",
@@ -74,11 +77,11 @@
     "seasons": {
       "winter": {
         "title": "Inverno",
-        "text": "Neve e sci: le piste degli Spiazzi di Gromo sono a circa 15 minuti d'auto, lungo 7 km di strada di montagna. Al rientro, la casa è calda grazie al riscaldamento autonomo."
+        "text": "Neve e sci agli Spiazzi di Gromo, lungo una strada di montagna. Al rientro, la casa è calda grazie al riscaldamento autonomo e alla stufa."
       },
       "summer": {
         "title": "Estate",
-        "text": "Sentieri di montagna, il borgo medievale di Gromo e, in estate, le Cascate del Serio. E poi colazioni al sole e cene al tramonto sulla terrazza."
+        "text": "Sentieri di montagna, il borgo medievale e le Cascate del Serio. E poi colazioni al sole e cene al tramonto sulla terrazza."
       },
       "photos": [
         "Montagne innevate tra le nuvole",
@@ -99,10 +102,34 @@
         "All'inizio della via c'è un alimentari, raggiungibile a piedi (al ritorno c'è una bella salita, con le borse della spesa conviene l'auto).",
         "La strada per gli Spiazzi (7 km) è di montagna: in inverno gomme da neve o catene a bordo sono indispensabili.",
         "Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00.",
-        "Circa 1h30 d'auto da Milano."
+        "Per neonati e bambini piccoli: non abbiamo culla né seggiolone. In terrazza i bambini vanno sempre sorvegliati."
       ]
     },
+    "calendar": {
+      "label": "Calendario delle disponibilità",
+      "title": "Scegli le date",
+      "hint": "Tocca il giorno di arrivo e poi quello di partenza.",
+      "legend": "= {high} € a notte · altri giorni {base} €",
+      "prev": "Mese precedente",
+      "next": "Mese successivo",
+      "clear": "Cancella le date",
+      "pickArrival": "Scegli il giorno di arrivo.",
+      "pickDeparture": "Ora scegli il giorno di partenza.",
+      "night": "1 notte",
+      "nights": "{n} notti",
+      "summary": "{nights}: {stay} € + pulizie {cleaning} € = {total} €",
+      "perNight": "{price} € a notte",
+      "booked": "occupato",
+      "bookedError": "Alcune notti scelte sono già occupate: scegli altre date.",
+      "note": "Prezzo indicativo: ti confermiamo disponibilità e totale via email."
+    },
     "enquiry": {
+      "prices": [
+        "110 € a notte; 150 € a luglio e agosto, per il ponte di Sant'Ambrogio e per le feste natalizie (23 dicembre – 6 gennaio).",
+        "Pulizie finali: 40 € fino a 4 ospiti, 60 € per 5 o 6 ospiti."
+      ],
+      "monthly": "Per affitti di mesi interi, scrivimi direttamente",
+      "monthlyMessage": "Ciao Davide! Vorrei informazioni per affittare Le Rondini per uno o più mesi interi.",
       "title": "Richiedi disponibilità",
       "intro": "Scrivici date e numero di ospiti: la richiesta arriva direttamente a noi.",
       "requiredNote": "I campi contrassegnati con * sono obbligatori.",
@@ -118,7 +145,7 @@
       "consent": {
         "before": "Ho letto l'",
         "link": "informativa privacy",
-        "after": " e accetto che i miei dati siano usati solo per rispondere a questa richiesta."
+        "after": " e accetto che i miei dati siano usati per rispondere a questa richiesta e, se prenoto, per organizzare il soggiorno."
       },
       "submit": "Invia richiesta",
       "sending": "Invio in corso…",
@@ -127,20 +154,39 @@
       "successTitle": "Grazie, richiesta inviata!",
       "successText": "Ti risponderemo al più presto all'indirizzo email che ci hai indicato."
     },
+    "promo": {
+      "eyebrow": "5–8 dicembre",
+      "title": "Ponte di Sant'Ambrogio a Gromo",
+      "text": "Qualche giorno in montagna? Scrivici per sapere se Le Rondini è libera.",
+      "price": "150 € a notte, pulizie escluse.",
+      "cta": "Scrivici su WhatsApp",
+      "close": "Chiudi",
+      "whatsappMessage": "Ciao! Vorrei sapere se Le Rondini è disponibile per il ponte di Sant'Ambrogio (5–8 dicembre)."
+    },
+    "story": {
+      "eyebrow": "La mia storia",
+      "title": "La casa dove sono cresciuto",
+      "paragraphs": [
+        "Sono Davide. Ho rinnovato personalmente la casa e vorrei che continuasse a ospitare momenti dolci e spensierati, di unione e condivisione.",
+        "Oggi vivo in Australia e gestisco le prenotazioni. A Gromo, il nostro property manager si occupa della parte pratica."
+      ],
+      "photoAlt": "Davide sorride davanti a un muro in pietra e a una porta in legno",
+      "swallowTitle": "Perché Le Rondini",
+      "swallowText": "L'ho chiamata così perché il significato della rondine mi appartiene, e perché d'estate il cielo qui se ne riempie. La rondine parla di rinascita e di libertà: vola lontano, e al suo nido dedica coraggio e cura. È un invito a guardare avanti con speranza, e a vedere le cose da un altro punto di vista."
+    },
     "contact": {
+      "phoneNote": "Il numero WhatsApp è australiano (+61): è il mio.",
       "whatsappIntro": "Preferisci WhatsApp?",
       "whatsapp": "Scrivici su WhatsApp",
-      "whatsappMessage": "Ciao! Vorrei informazioni sulla disponibilità di Le Rondini a Gromo.",
-      "airbnbIntro": "Preferisci prenotare con le recensioni e le tutele della piattaforma?",
-      "airbnb": "Prenota su Airbnb"
+      "whatsappMessage": "Ciao! Vorrei informazioni sulla disponibilità di Le Rondini a Gromo."
     },
     "privacy": {
       "title": "Informativa privacy",
       "paragraphs": [
-        "I dati che invii con il modulo (nome, email, telefono se indicato, date, numero di ospiti e messaggio) sono usati esclusivamente per rispondere alla tua richiesta. Non li cediamo a terzi e non li usiamo per newsletter o pubblicità.",
+        "I dati che invii con il modulo (nome, email, telefono se indicato, date, numero di ospiti e messaggio) sono usati per rispondere alla tua richiesta e, se prenoti, per organizzare il soggiorno. Per la gestione pratica possiamo condividere i dati necessari con il nostro property manager. Non li vendiamo e non li usiamo per newsletter o pubblicità.",
         "Il modulo è gestito da Netlify, il servizio che ospita questo sito, che conserva i messaggi per nostro conto. Conserviamo i dati per 12 mesi dall'ultimo contatto.",
         "Titolare del trattamento: Davide Balduzzi, davide.balduzzi89@gmail.com. Puoi chiedere in qualsiasi momento di consultare, correggere o cancellare i tuoi dati scrivendo a questo indirizzo.",
-        "Questo sito non usa cookie né strumenti di tracciamento: ricorda soltanto, nel tuo browser, la lingua che hai scelto. Se ci contatti tramite WhatsApp o Airbnb valgono le loro informative."
+        "Questo sito non usa cookie né strumenti di tracciamento: ricorda soltanto, nel tuo browser, la lingua che hai scelto. Se ci contatti tramite WhatsApp vale la sua informativa."
       ]
     },
     "lightbox": {
@@ -182,7 +228,7 @@
     },
     "planband": {
       "title": "La pianta",
-      "lead": "Fino a 6 ospiti: due camere e un divano letto.",
+      "lead": "Come è organizzata la casa.",
       "legend": [
         {
           "name": "Camera matrimoniale",
@@ -198,7 +244,15 @@
         },
         {
           "name": "Terrazza",
-          "desc": "privata, 50 m²"
+          "desc": "privata, vista sulle montagne"
+        },
+        {
+          "name": "Cucina",
+          "desc": "tavolo per 6, lavastoviglie"
+        },
+        {
+          "name": "Bagno",
+          "desc": "con doccia"
         }
       ]
     }
@@ -213,23 +267,27 @@
       "langGroup": "Language"
     },
     "hero": {
+      "promise": "In one of Italy's most beautiful villages, a 150 m² home with a private 50 m² terrace facing the mountains, the only one of its kind in the area. Room to be together, with family or friends, in summer and winter alike.",
+      "facts": "Sleeps 6 · from €110 a night, cleaning not included",
       "subtitle": "Gromo · Alta Val Seriana",
       "cta": "Check availability",
       "alt": "The private terrace under the green awning, with a table set for a meal, flowering plants and the mountains beyond"
-    },
-    "intro": {
-      "label": "The apartment",
-      "text": "A spacious 150 m² apartment in Gromo, a 15-minute walk from the medieval village centre — one of Italy's most beautiful villages — with a private 50 m² panoramic terrace overlooking the valley and mountains, the only one of its kind in the area. Two bedrooms plus a sofa bed, a fully equipped kitchen with dishwasher, washing machine and independent heating. Free parking."
     },
     "highlights": {
       "title": "At a glance",
       "items": [
         "150 m²",
-        "Private 50 m² panoramic terrace",
+        "Open veranda with a panoramic view, 50 m²",
         "Sleeps 6 · 2 bedrooms + sofa bed",
         "Spiazzi di Gromo ski slopes ~15 min by car",
         "Free parking",
-        "Independent heating"
+        "Independent gas heating + pellet stove (we'll show you how to use it)",
+        "Fully equipped kitchen",
+        "Washing machine, dishwasher and microwave",
+        "TV with Chromecast",
+        "Wi-Fi",
+        "Change of bed linen and towels",
+        "Flexible check-in"
       ]
     },
     "gallery": {
@@ -239,18 +297,17 @@
         "Wisteria in bloom on the façade",
         "Living room detail: glass coffee table with a bottle and two glasses",
         "The double bedroom with the bedside lamps on",
-        "The living room with white sofas, glass coffee table and TV",
-        "The bright living room with parquet floor, white sofas and rug",
-        "The living room with its wooden door and white sofas",
+        "From the kitchen into the living room, with the large wooden table",
         "The kitchen with its large wooden table and carved chairs",
+        "The living room with the pellet stove, white sofa and TV",
         "The bathroom with washbasin and shower"
       ]
     },
     "space": {
       "title": "The space",
       "paragraphs": [
-        "Le Rondini is a bright, spacious mountain home: a large living room with a sofa bed, a large double bedroom and a twin bedroom with a vaulted ceiling. The real gem is the 50 m² terrace — perfect for sunny breakfasts and sunset dinners with mountain views. Independent heating keeps it warm all winter long.",
-        "Ideal for families and respectful groups of friends: in winter, the Spiazzi di Gromo ski slopes are about 15 minutes' drive away. In summer, hiking trails, the medieval village and the Serio Waterfalls are all within easy reach."
+        "A bright mountain home with white wood panelling and parquet floors. The double bedroom is spacious and opens onto the terrace; the twin room has a vaulted ceiling. In the living room, the sofa bed and the pellet stove for winter evenings.",
+        "The terrace is the heart of the house: breakfast in the sun and dinner at sunset, with the valley in front of you. Ideal for families and respectful groups of friends."
       ],
       "plan": {
         "title": "Le Rondini floor plan",
@@ -278,11 +335,11 @@
     "seasons": {
       "winter": {
         "title": "Winter",
-        "text": "Snow and skiing: the Spiazzi di Gromo slopes are about 15 minutes' drive away, up 7 km of mountain road. Back home, independent heating keeps the apartment warm."
+        "text": "Snow and skiing at Spiazzi di Gromo, up a mountain road. Back home, the apartment is warm thanks to independent heating and the stove."
       },
       "summer": {
         "title": "Summer",
-        "text": "Mountain trails, Gromo's medieval village and, in summer, the Serio Waterfalls. Then sunny breakfasts and sunset dinners on the terrace."
+        "text": "Mountain trails, the medieval village and the Serio Waterfalls. And then breakfast in the sun and dinner at sunset on the terrace."
       },
       "photos": [
         "Snow-covered mountains in the clouds",
@@ -303,10 +360,34 @@
         "There's a grocery shop at the start of the street, within walking distance (it's a steep walk back up, so with shopping bags the car is easier).",
         "The road up to Spiazzi (7 km) is a mountain road: in winter, snow tyres or chains are essential.",
         "No parties or events. Smoking on the terrace only. Quiet hours 10pm–8am.",
-        "About 1h30 by car from Milan."
+        "For babies and toddlers: we don't have a cot or a high chair. Children must always be supervised on the terrace."
       ]
     },
+    "calendar": {
+      "label": "Availability calendar",
+      "title": "Choose your dates",
+      "hint": "Tap your arrival day, then your departure day.",
+      "legend": "= €{high} a night · other days €{base}",
+      "prev": "Previous month",
+      "next": "Next month",
+      "clear": "Clear dates",
+      "pickArrival": "Choose your arrival day.",
+      "pickDeparture": "Now choose your departure day.",
+      "night": "1 night",
+      "nights": "{n} nights",
+      "summary": "{nights}: €{stay} + cleaning €{cleaning} = €{total}",
+      "perNight": "€{price} a night",
+      "booked": "booked",
+      "bookedError": "Some of the nights you chose are already booked: please pick other dates.",
+      "note": "Estimated price: we'll confirm availability and the total by email."
+    },
     "enquiry": {
+      "prices": [
+        "€110 a night; €150 in July and August, for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January).",
+        "Final cleaning: €40 for up to 4 guests, €60 for 5 or 6 guests."
+      ],
+      "monthly": "To rent for whole months, message me directly",
+      "monthlyMessage": "Hi Davide! I'd like to ask about renting Le Rondini for one or more whole months.",
       "title": "Check availability",
       "intro": "Send us your dates and the number of guests — your enquiry comes straight to us.",
       "requiredNote": "Fields marked * are required.",
@@ -322,7 +403,7 @@
       "consent": {
         "before": "I have read the ",
         "link": "privacy note",
-        "after": " and agree that my data will be used only to reply to this enquiry."
+        "after": " and agree to my details being used to reply to this enquiry and, if I book, to arrange my stay."
       },
       "submit": "Send enquiry",
       "sending": "Sending…",
@@ -331,20 +412,39 @@
       "successTitle": "Thank you — your enquiry has been sent!",
       "successText": "We'll reply as soon as possible to the email address you gave us."
     },
+    "promo": {
+      "eyebrow": "5–8 December",
+      "title": "Sant'Ambrogio long weekend in Gromo",
+      "text": "A few days in the mountains? Message us to check whether Le Rondini is free.",
+      "price": "€150 a night, cleaning not included.",
+      "cta": "Message us on WhatsApp",
+      "close": "Close",
+      "whatsappMessage": "Hi! I'd like to know whether Le Rondini is available for the Sant'Ambrogio long weekend (5–8 December)."
+    },
+    "story": {
+      "eyebrow": "My story",
+      "title": "The house I grew up in",
+      "paragraphs": [
+        "I'm Davide. I renovated the house myself, and I'd like it to keep hosting sweet, carefree moments of togetherness and sharing.",
+        "Today I live in Australia and look after the bookings. In Gromo, our property manager takes care of the practical side."
+      ],
+      "photoAlt": "Davide smiling in front of a stone wall and a wooden door",
+      "swallowTitle": "Why Le Rondini",
+      "swallowText": "“Rondini” means swallows. I chose the name because what the swallow stands for is part of who I am, and because in summer the sky here fills with them. The swallow speaks of renewal and freedom: it flies far, and gives its nest courage and care. It's an invitation to look ahead with hope, and to see things from another point of view."
+    },
     "contact": {
+      "phoneNote": "The WhatsApp number is Australian (+61): it's mine.",
       "whatsappIntro": "Prefer WhatsApp?",
       "whatsapp": "Message us on WhatsApp",
-      "whatsappMessage": "Hi! I'd like to check availability at Le Rondini in Gromo.",
-      "airbnbIntro": "Prefer to book with reviews and platform protection?",
-      "airbnb": "Book on Airbnb"
+      "whatsappMessage": "Hi! I'd like to check availability at Le Rondini in Gromo."
     },
     "privacy": {
       "title": "Privacy note",
       "paragraphs": [
-        "The details you send with the form (name, email, phone if given, dates, number of guests and message) are used only to reply to your enquiry. We don't share them with third parties or use them for newsletters or advertising.",
+        "The details you send with the form (name, email, phone if given, dates, number of guests and message) are used to reply to your enquiry and, if you book, to arrange your stay. For the practical side we may share the necessary details with our property manager. We do not sell them or use them for newsletters or advertising.",
         "The form is handled by Netlify, the service that hosts this website, which stores the messages on our behalf. We keep the data for 12 months after our last contact.",
         "Data controller: Davide Balduzzi, davide.balduzzi89@gmail.com. You can ask at any time to see, correct or delete your data by writing to this address.",
-        "This website uses no cookies or tracking tools: it only remembers, in your browser, the language you chose. If you contact us via WhatsApp or Airbnb, their privacy policies apply."
+        "This website uses no cookies or tracking tools: it only remembers, in your browser, the language you chose. If you contact us via WhatsApp, its privacy policy applies."
       ]
     },
     "lightbox": {
@@ -386,7 +486,7 @@
     },
     "planband": {
       "title": "Floor plan",
-      "lead": "Sleeps 6: two bedrooms and a sofa bed.",
+      "lead": "How the apartment is laid out.",
       "legend": [
         {
           "name": "Double bedroom",
@@ -402,7 +502,15 @@
         },
         {
           "name": "Terrace",
-          "desc": "private, 50 m²"
+          "desc": "private, mountain views"
+        },
+        {
+          "name": "Kitchen",
+          "desc": "table for 6, dishwasher"
+        },
+        {
+          "name": "Bathroom",
+          "desc": "with shower"
         }
       ]
     }
