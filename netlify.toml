@@ -15,12 +15,13 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 
-# Photos: cached for a week. File names are not versioned, so if you replace
-# a photo, returning visitors may see the old one for up to 7 days.
+# Photos: cached for a day. When you replace a photo keeping the same file name,
+# add or raise "?v=N" after its name in index.html (e.g. images/01.jpg?v=3)
+# so returning visitors get the new one immediately.
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=86400"
 
 # Fonts never change: cache for a year.
 [[headers]]

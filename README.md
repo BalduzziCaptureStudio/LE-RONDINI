@@ -172,8 +172,9 @@ Notes:
   them), and the item's shape class (see the gallery note above).
 - Update the photo's description (alt text) in `content.json` → `gallery.alts` (it + en) and in
   `index.html`. I wrote the current alt texts from looking at the photos; please check them.
-- Photos are cached by browsers for 7 days (see `netlify.toml`). After replacing a photo, some
-  returning visitors may see the old one for a few days.
+- Photos are cached by browsers for a day (see `netlify.toml`). After replacing a photo with the
+  same file name, add or raise `?v=N` after its name everywhere in `index.html` (e.g. `images/01.jpg?v=3`),
+  so returning visitors get the new one immediately.
 
 ---
 
