@@ -122,7 +122,7 @@ it; they are not in the gallery, so nothing appears twice. The aerial shot of th
 (12, from the video still) is the photo of the "Gromo" section. 11 = 0115 (bathroom) comes last. Photos 03, 04, 05 (old living room shots) and 08 (kitchen corner)
 were removed; their numbers are not reused.
 
-The "Nei dintorni" section uses 13–18, 20 and 21: the "Inverno" card shows 20 (`_DSF5062`), the
+The "Tutto l'anno" section (seasons, photos and tips) uses 13–18, 20 and 21: the "Inverno" card shows 20 (`_DSF5062`), the
 "Estate" card 14 (`_DSF0430`, no snow), and the grid below 13, 16, 15, 18, 17, 21 (`_DSF0424`,
 `_DSF0441`, `_DSF0433`, `_DSF0436`, `_DSF0420`, and 21 = `BALDUZZI-CAPTURE0026`, the fisherman). The
 first grid tile is shown large. The originals of 13–20 were moved to `foto-aggiunte/`, next to the site folder, so they

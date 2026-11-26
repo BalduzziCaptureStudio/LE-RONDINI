@@ -459,7 +459,6 @@ a:hover { color: var(--accent-dark); }
 }
 
 /* 5b. Gromo: its own section ----------------------------------------------- */
-.gromo { padding-top: 0; }
 .gromo__title {
   font-size: clamp(3.25rem, 12vw, 6rem);
   line-height: 0.95;

@@ -200,7 +200,7 @@
       "counter": "{n} / {total}"
     },
     "nearby": {
-      "title": "Nei dintorni",
+      "title": "Tutto l'anno",
       "items": [
         {
           "type": "Parco avventura",
@@ -219,7 +219,7 @@
       "tipsTitle": "I nostri consigli"
     },
     "gromo": {
-      "eyebrow": "Il borgo medievale",
+      "eyebrow": "Dove siamo",
       "title": "Gromo",
       "lead": "Uno dei borghi più belli d'Italia.",
       "alt": "Il borgo medievale di Gromo visto dall'alto, tra i prati e il fiume",
@@ -461,7 +461,7 @@
       "counter": "{n} / {total}"
     },
     "nearby": {
-      "title": "Around Gromo",
+      "title": "All year round",
       "items": [
         {
           "type": "Adventure park",
@@ -480,7 +480,7 @@
       "tipsTitle": "Our tips"
     },
     "gromo": {
-      "eyebrow": "The medieval village",
+      "eyebrow": "Where we are",
       "title": "Gromo",
       "lead": "One of Italy's most beautiful villages.",
       "alt": "Gromo's medieval village from above, between meadows and the river",
