@@ -278,12 +278,15 @@ a:hover { color: var(--accent-dark); }
 .hero__swallows { width: min(75%, 20rem); justify-self: end; margin-top: 0.5rem; }
 .hero__swallows img { width: 100%; height: auto; mix-blend-mode: multiply; }
 
-/* 1b. Landscape strip right after the opening: shows the mountains at once */
-.landscape { margin: clamp(2rem, 5vw, 3.5rem) auto 0; }
-.landscape img { width: 100%; height: auto; border-radius: var(--radius-photo); }
-.landscape figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--text-muted); }
-
 /* 3. Highlights --------------------------------------------------------- */
+/* the mountains around Gromo, faded behind the list (decorative) */
+.highlights { position: relative; isolation: isolate; overflow: hidden; }
+.highlights__bg { position: absolute; inset: 0; z-index: -1; }
+.highlights__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; opacity: 0.2; }
+.highlights__bg::after {   /* fade into the page colour at the top and bottom */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(var(--bg), transparent 22%, transparent 78%, var(--bg));
+}
 .highlights__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
