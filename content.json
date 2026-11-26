@@ -15,6 +15,10 @@
       "cta": "Richiedi disponibilità",
       "alt": "La terrazza privata con un tavolo apparecchiato, il glicine e la montagna boscosa sullo sfondo"
     },
+    "landscape": {
+      "alt": "Un sentiero tra i prati in primavera, con le cime innevate sullo sfondo",
+      "caption": "I dintorni di Gromo, in primavera."
+    },
     "highlights": {
       "title": "In breve",
       "items": [
@@ -275,6 +279,10 @@
       "subtitle": "Gromo · Alta Val Seriana",
       "cta": "Check availability",
       "alt": "The private terrace with a table set for a meal, the wisteria and the wooded mountainside beyond"
+    },
+    "landscape": {
+      "alt": "A path through spring meadows, with snow-capped peaks beyond",
+      "caption": "Around Gromo, in spring."
     },
     "highlights": {
       "title": "At a glance",
