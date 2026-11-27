@@ -224,11 +224,36 @@
           "link": "Mappa"
         },
         {
-          "type": "Trattoria",
+          "type": "Pasticceria",
+          "link": "Mappa"
+        },
+        {
+          "type": "Pizzeria",
           "link": "Mappa"
         }
       ],
-      "tipsTitle": "I nostri consigli"
+      "tipsTitle": "I nostri consigli",
+      "trailsTitle": "Tre sentieri da provare",
+      "trails": [
+        {
+          "level": "Moderato",
+          "stats": "7,7 km · 2 h 20 · +260 m",
+          "note": "Nel bosco della Val Sedornia: il più tranquillo dei tre."
+        },
+        {
+          "level": "Moderato",
+          "stats": "9,8 km · 3 h 30 · +550 m",
+          "note": "Anello da Boario al rifugio Vodala, passando dagli Spiazzi di Gromo."
+        },
+        {
+          "level": "Moderato",
+          "stats": "10,1 km · 4 h 50 · +810 m",
+          "note": "Fino ai laghi del Cardeto e al Passo Portula: lungo, per gambe allenate."
+        }
+      ],
+      "trailLink": "Percorso su Komoot",
+      "moreTrails": "Altri sentieri intorno a Gromo",
+      "trailsNote": "Distanze e tempi indicativi, da Komoot."
     },
     "gromo": {
       "eyebrow": "Dove siamo",
@@ -497,11 +522,36 @@
           "link": "Map"
         },
         {
-          "type": "Trattoria",
+          "type": "Pastry shop",
+          "link": "Map"
+        },
+        {
+          "type": "Pizzeria",
           "link": "Map"
         }
       ],
-      "tipsTitle": "Our tips"
+      "tipsTitle": "Our tips",
+      "trailsTitle": "Three trails to try",
+      "trails": [
+        {
+          "level": "Moderate",
+          "stats": "7.7 km · 2 h 20 · +260 m",
+          "note": "Through the Val Sedornia woods: the gentlest of the three."
+        },
+        {
+          "level": "Moderate",
+          "stats": "9.8 km · 3 h 30 · +550 m",
+          "note": "A loop from Boario to the Vodala hut, via Spiazzi di Gromo."
+        },
+        {
+          "level": "Moderate",
+          "stats": "10.1 km · 4 h 50 · +810 m",
+          "note": "Up to the Cardeto lakes and Passo Portula: long, for fit legs."
+        }
+      ],
+      "trailLink": "Route on Komoot",
+      "moreTrails": "More trails around Gromo",
+      "trailsNote": "Distances and times are approximate, from Komoot."
     },
     "gromo": {
       "eyebrow": "Where we are",
