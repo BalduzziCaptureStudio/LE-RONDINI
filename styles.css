@@ -700,6 +700,8 @@ a:hover { color: var(--accent-dark); }
 .form-success:focus-visible { outline: 3px solid var(--focus); }
 
 .contact-alt { padding: 2rem 1.5rem; background: var(--bg); }
+.contact-alt__photo { display: block; width: calc(100% + 3rem); max-width: none; margin: -2rem -1.5rem 1.75rem; overflow: hidden; }
+.contact-alt__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 70%; transform: scale(1.22); transform-origin: 28% 55%; }   /* hides the white fade on the photo's right and bottom edges */
 .contact-alt h3 { font-size: 2rem; margin-bottom: 1.25rem; }
 .contact-alt__note { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--text-muted); }
 .link-arrow {

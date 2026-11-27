@@ -236,3 +236,7 @@ to look for. The free plan includes 100 form submissions per month.)
   Best Practices 100, SEO 100.
 - The Facebook/WhatsApp preview image (`og-terrazza.jpg`) is the one deliberate crop: those
   previews are always 1.91:1, so a crop is unavoidable there.
+
+**Photo moves (Nov 2026):** the gallery is now 22 (big) + 01 and 23 stacked, then 07, 09, 11. The wisteria (19)
+moved into the "Tutto l'anno" photo grid, in place of 17 (which is still the faded background of "In breve");
+the drinks detail (02) is at the top of the WhatsApp box next to the enquiry form.
