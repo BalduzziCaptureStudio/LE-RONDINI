@@ -9,6 +9,7 @@ Usage (run from the site folder):
 
     python3 tools/prepare_images.py hero  ~/Desktop/terrazza.jpg
     python3 tools/prepare_images.py og    ~/Desktop/terrazza.jpg  [--focus-y 0.3]
+    python3 tools/prepare_images.py hero  ~/Desktop/terrazza.jpg  --quality 90   (sharper cover, bigger files)
     python3 tools/prepare_images.py 05    ~/Desktop/cucina.jpg
 
   hero  -> images/hero-terrazza(.jpg/.webp)          2400 px wide (shown uncropped)
@@ -90,7 +91,11 @@ def main():
     ap.add_argument("slot", help="hero, og, or a gallery number 01-12")
     ap.add_argument("source", help="path to the original photo")
     ap.add_argument("--focus-y", type=float, default=0.5, help="og: vertical centre of the crop (0-1)")
+    ap.add_argument("--quality", type=int, default=None, help="JPEG quality (WebP uses 2 less); default 80")
     a = ap.parse_args()
+    global JPG_Q, WEBP_Q
+    if a.quality:
+        JPG_Q, WEBP_Q = a.quality, a.quality - 2
 
     os.makedirs(OUT, exist_ok=True)
     im = load(os.path.expanduser(a.source))
