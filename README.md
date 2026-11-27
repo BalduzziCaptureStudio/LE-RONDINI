@@ -114,7 +114,7 @@ the booking is confirmed only when you reply. The price table next to the form (
 
 ## 3. Replacing photos
 
-The page currently uses `WINTER/TO BE USED/finalterrazza.jpg` (hero, exported with `--quality 90`); behind "In breve", photo 17 (`_DSF0420`, path and snowy peaks) faded and, for the gallery (in page order), 01 = 0114 terrace,
+The page currently uses `WINTER/TO BE USED/TERRAZZAFINAL.jpg` (hero, exported with `--quality 90`); behind "In breve", photo 17 (`_DSF0420`, path and snowy peaks) faded and, for the gallery (in page order), 01 = 0114 terrace,
 19 = `_DSF0454` (the house's wisteria, right next to the terrace), 02 = 0116 living detail, 22 = 0104 (living room with the pellet stove, the big photo of the second row),
 23 = 0109 (from the kitchen into the living room), 07 = 0108 (kitchen with the long table), 09 = 0110 (double
 bedroom). "Lo spazio" shows 10 = 0103 (twin bedroom) under the text and 06 = 0117 (bed detail) beside
