@@ -633,14 +633,16 @@ a:hover { color: var(--accent-dark); }
 .enquiry__bottle img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 42% 74%; opacity: 0.3; mix-blend-mode: multiply; }   /* framed on the bottle and glasses */
 @media (min-width: 900px) { .enquiry__bottle { top: 2.5rem; right: 4%; } }
 .enquiry__intro { max-width: 62ch; margin-bottom: 0.5rem; }
-.rates { max-width: 40rem; margin: 1.5rem 0 0.75rem; border-top: 1px solid var(--line-strong); }
-.rates__row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-.rates dt { padding-top: 0.2rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-.rates dd { margin: 0; }
-.rates__value { margin-right: 0.35rem; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
-.rates__note { font-size: 0.9375rem; color: var(--text-muted); }
-@media (max-width: 499px) { .rates__row { grid-template-columns: minmax(0, 1fr); } .rates__note { display: block; } }
-.rates__monthly { margin: 0 0 2.5rem; font-size: 0.9375rem; }
+/* one font, one size: the serif stays in the section title only */
+.rates { max-width: 44rem; margin: 2.25rem 0 1.5rem; border-top: 1px solid var(--line-strong); }
+.rates__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; gap: 0.35rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+.rates dt { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.rates dd { margin: 0; font-size: 1rem; line-height: 1.55; }
+.rates__value { font-weight: 500; color: var(--text); }
+.rates__note { color: var(--text-muted); }
+.rates__note::before { content: "· "; }
+@media (max-width: 499px) { .rates__row { grid-template-columns: minmax(0, 1fr); } }
+.rates__monthly { margin: 0 0 3rem; font-size: 0.9375rem; }
 .rates__monthly a { color: var(--accent-dark); }
 .enquiry__layout { display: grid; gap: 2.5rem; }
 @media (min-width: 900px) {

@@ -129,7 +129,7 @@
         "price": {
           "label": "Prezzo",
           "value": "Totale, pulizie incluse",
-          "note": "Scegli ospiti e date qui sotto: l'importo compare subito"
+          "note": "lo vedi scegliendo ospiti e date qui sotto"
         },
         "min": {
           "label": "Soggiorno minimo",
@@ -137,7 +137,7 @@
           "note": "3 per il ponte di Sant'Ambrogio"
         }
       },
-      "monthly": "Per affitti di mesi interi, scrivimi direttamente",
+      "monthly": "Per affitti di mesi interi, scrivici direttamente",
       "monthlyMessage": "Ciao Davide! Vorrei informazioni per affittare Le Rondini per uno o più mesi interi.",
       "title": "Richiedi disponibilità",
       "intro": "Scrivici date e numero di ospiti: la richiesta arriva direttamente a noi.",
@@ -420,7 +420,7 @@
         "price": {
           "label": "Price",
           "value": "Total, cleaning included",
-          "note": "Choose guests and dates below: the amount appears right away"
+          "note": "you'll see it when you choose guests and dates below"
         },
         "min": {
           "label": "Minimum stay",
@@ -428,7 +428,7 @@
           "note": "3 for the Sant'Ambrogio long weekend"
         }
       },
-      "monthly": "To rent for whole months, message me directly",
+      "monthly": "To rent for whole months, message us directly",
       "monthlyMessage": "Hi Davide! I'd like to ask about renting Le Rondini for one or more whole months.",
       "title": "Check availability",
       "intro": "Send us your dates and the number of guests — your enquiry comes straight to us.",
