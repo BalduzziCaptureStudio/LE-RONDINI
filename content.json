@@ -130,7 +130,7 @@
         "night": {
           "label": "A notte",
           "value": "110 €",
-          "note": "150 € per il ponte di Sant'Ambrogio e le feste natalizie (23 dicembre – 6 gennaio)"
+          "note": "150 € per il ponte di Sant'Ambrogio e le feste natalizie (23 dicembre – 6 gennaio), 250 € la notte del 31 dicembre"
         },
         "min": {
           "label": "Soggiorno minimo",
@@ -428,7 +428,7 @@
         "night": {
           "label": "Per night",
           "value": "€110",
-          "note": "€150 for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January)"
+          "note": "€150 for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January), €250 for the night of 31 December"
         },
         "min": {
           "label": "Minimum stay",

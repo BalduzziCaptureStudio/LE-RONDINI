@@ -1,10 +1,13 @@
 {
-  "istruzioni": "Prezzi a notte in euro. 'altaStagione': notti (mese-giorno, estremi inclusi) a prezzo alto, ogni anno. 'occupato': un periodo per prenotazione, con le date di arrivo e partenza (AAAA-MM-GG); la notte della partenza resta libera. 'prenotabileFino': ultima notte prenotabile. 'minimoNotti': soggiorno minimo; 'eccezioniMinimo' vale per gli arrivi in quelle notti.",
+  "istruzioni": "Prezzi a notte in euro. 'speciali': singole notti (mese-giorno) con un prezzo proprio, valido ogni anno e più forte di 'altaStagione'. 'altaStagione': notti (mese-giorno, estremi inclusi) a prezzo alto, ogni anno. 'occupato': un periodo per prenotazione, con le date di arrivo e partenza (AAAA-MM-GG); la notte della partenza resta libera. 'prenotabileFino': ultima notte prenotabile. 'minimoNotti': soggiorno minimo; 'eccezioniMinimo' vale per gli arrivi in quelle notti.",
   "prezzi": { "base": 110, "alta": 150 },
   "altaStagione": [
     { "nome": "Luglio e agosto", "dal": "07-01", "al": "08-31" },
     { "nome": "Ponte di Sant'Ambrogio", "dal": "12-05", "al": "12-07" },
     { "nome": "Feste natalizie", "dal": "12-23", "al": "01-06" }
+  ],
+  "speciali": [
+    { "nome": "Notte di San Silvestro", "data": "12-31", "prezzo": 250 }
   ],
   "pulizie": { "finoA4ospiti": 40, "da5ospiti": 60 },
   "prenotabileFino": "2027-05-31",

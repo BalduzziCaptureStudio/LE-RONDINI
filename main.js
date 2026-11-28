@@ -295,6 +295,8 @@
     function valid(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
     function rate(s) {
       var md = s.slice(5);
+      var special = (cfg.speciali || []).filter(function (r) { return r.data === md; })[0];
+      if (special) return special.prezzo;
       var high = (cfg.altaStagione || []).some(function (r) { return inRange(r, md); });
       return high ? cfg.prezzi.alta : cfg.prezzi.base;
     }
@@ -367,7 +369,7 @@
       if (isBooked) cls.push('is-booked');
       if (s > lastNight()) cls.push('is-closed');
       if (s === today) cls.push('is-today');
-      if (rate(s) === cfg.prezzi.alta) cls.push('is-high');
+      if (rate(s) > cfg.prezzi.base) cls.push('is-high');
       if (s === a) cls.push('is-start');
       if (s === b) cls.push('is-end');
       if (a && b && s > a && s < b) cls.push('is-range');
