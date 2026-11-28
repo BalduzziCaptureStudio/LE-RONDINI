@@ -111,7 +111,7 @@
         <h1 id="hero-title" class="hero__title">Le Rondini</h1>
         <p class="hero__subtitle" data-i18n="hero.subtitle">Gromo · Alta Val Seriana</p>
         <p class="hero__promise" data-i18n="hero.promise">In uno dei borghi più belli d'Italia, una casa di 150 m² con una terrazza privata di 50 m² sulle montagne, unica nel paese. Spazio per ritrovarsi, in famiglia o tra amici, d'estate come d'inverno.</p>
-        <p class="hero__facts" data-i18n="hero.facts">Fino a 6 ospiti · da 110 € a notte, pulizie escluse</p>
+        <p class="hero__facts" data-i18n="hero.facts">Fino a 6 ospiti · pulizie incluse nel prezzo</p>
         <a class="btn btn--primary hero__cta" href="#richiesta" data-i18n="hero.cta">Richiedi disponibilità</a>
         <picture class="hero__swallows">
           <source type="image/webp" srcset="images/rondini.webp">
@@ -607,16 +607,12 @@
         <p class="enquiry__intro" data-i18n="enquiry.intro">Scrivici date e numero di ospiti: la richiesta arriva direttamente a noi.</p>
         <dl class="rates">
           <div class="rates__row">
-            <dt data-i18n="enquiry.rates.night.label">A notte</dt>
-            <dd><span class="rates__value" data-i18n="enquiry.rates.night.value">110 €</span> <span class="rates__note" data-i18n="enquiry.rates.night.note">150 € per il ponte di Sant'Ambrogio e le feste natalizie (23 dicembre – 6 gennaio), 250 € la notte del 31 dicembre</span></dd>
+            <dt data-i18n="enquiry.rates.price.label">Prezzo</dt>
+            <dd><span class="rates__value" data-i18n="enquiry.rates.price.value">Totale, pulizie incluse</span> <span class="rates__note" data-i18n="enquiry.rates.price.note">Scegli ospiti e date qui sotto: l'importo compare subito</span></dd>
           </div>
           <div class="rates__row">
             <dt data-i18n="enquiry.rates.min.label">Soggiorno minimo</dt>
             <dd><span class="rates__value" data-i18n="enquiry.rates.min.value">4 notti</span> <span class="rates__note" data-i18n="enquiry.rates.min.note">3 per il ponte di Sant'Ambrogio</span></dd>
-          </div>
-          <div class="rates__row">
-            <dt data-i18n="enquiry.rates.cleaning.label">Pulizie finali</dt>
-            <dd><span class="rates__value" data-i18n="enquiry.rates.cleaning.value">40 €</span> <span class="rates__note" data-i18n="enquiry.rates.cleaning.note">60 € per 5 o 6 ospiti</span></dd>
           </div>
         </dl>
         <p class="rates__monthly"><a data-whatsapp="enquiry.monthlyMessage" target="_blank" rel="noopener" href="https://wa.me/61431798927?text=Ciao%20Davide%21%20Vorrei%20informazioni%20per%20affittare%20Le%20Rondini%20per%20uno%20o%20pi%C3%B9%20mesi%20interi." data-i18n="enquiry.monthly">Per affitti di mesi interi, scrivimi direttamente</a></p>
@@ -643,18 +639,28 @@
                 <label for="f-telefono" data-i18n="enquiry.fields.phone">Telefono (facoltativo)</label>
                 <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
               </div>
+              <div class="field">
+                <label for="f-ospiti"><span data-i18n="enquiry.fields.guests">Numero di ospiti</span> <span aria-hidden="true">*</span></label>
+                <select id="f-ospiti" name="ospiti" required>
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+              </div>
               <!-- Availability calendar: shown by main.js from calendario.json; without it the date fields below still work -->
               <div class="field cal-field" data-cal hidden>
                 <p class="cal-field__label" data-i18n="calendar.title">Scegli le date</p>
-                <p class="cal-field__hint" data-i18n="calendar.hint">Tocca il giorno di arrivo e poi quello di partenza. Soggiorno minimo 4 notti.</p>
+                <p class="cal-field__hint" data-i18n="calendar.hint">Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti.</p>
                 <div class="cal" role="group" aria-label="Calendario delle disponibilità"></div>
-                <p class="cal__legend"><span class="cal__dot" aria-hidden="true"></span> <span class="cal__legend-text">= 150 € a notte · altri giorni 110 €</span></p>
                 <div class="cal__foot">
                   <p class="cal__summary" aria-live="polite"></p>
                   <button type="button" class="cal__clear" data-i18n="calendar.clear" hidden>Cancella le date</button>
                 </div>
                 <p class="cal__until">Al momento si può prenotare fino al 31 maggio 2027.</p>
-                <p class="cal__note" data-i18n="calendar.note">Prezzo indicativo: ti confermiamo disponibilità e totale via email.</p>
+                <p class="cal__note" data-i18n="calendar.note">Prezzo totale con pulizie incluse, indicativo: ti confermiamo disponibilità e importo via email.</p>
               </div>
               <input type="hidden" name="preventivo" value="">
               <div class="field-row">
@@ -666,17 +672,6 @@
                   <label for="f-partenza"><span data-i18n="enquiry.fields.departure">Partenza</span> <span aria-hidden="true">*</span></label>
                   <input id="f-partenza" name="partenza" type="date" required>
                 </div>
-              </div>
-              <div class="field">
-                <label for="f-ospiti"><span data-i18n="enquiry.fields.guests">Numero di ospiti</span> <span aria-hidden="true">*</span></label>
-                <select id="f-ospiti" name="ospiti" required>
-                  <option value="1">1</option>
-                  <option value="2" selected>2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                </select>
               </div>
               <div class="field">
                 <label for="f-messaggio" data-i18n="enquiry.fields.message">Messaggio</label>
@@ -736,7 +731,6 @@
     <p class="promo__eyebrow" data-i18n="promo.eyebrow">5–8 dicembre</p>
     <p class="promo__title" id="promo-title" data-i18n="promo.title">Ponte di Sant'Ambrogio a Gromo</p>
     <p class="promo__text" data-i18n="promo.text">Qualche giorno in montagna? Scrivici per sapere se Le Rondini è libera.</p>
-    <p class="promo__price" data-i18n="promo.price">150 € a notte, pulizie escluse.</p>
     <a class="btn btn--primary btn--block" data-whatsapp="promo.whatsappMessage" target="_blank" rel="noopener" href="https://wa.me/61431798927?text=Ciao%21%20Vorrei%20sapere%20se%20Le%20Rondini%20%C3%A8%20disponibile%20per%20il%20ponte%20di%20Sant%27Ambrogio%20%285%E2%80%938%20dicembre%29." data-i18n="promo.cta">Scrivici su WhatsApp</a>
   </div>
 

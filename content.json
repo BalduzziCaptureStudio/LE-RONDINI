@@ -10,7 +10,7 @@
     },
     "hero": {
       "promise": "In uno dei borghi più belli d'Italia, una casa di 150 m² con una terrazza privata di 50 m² sulle montagne, unica nel paese. Spazio per ritrovarsi, in famiglia o tra amici, d'estate come d'inverno.",
-      "facts": "Fino a 6 ospiti · da 110 € a notte, pulizie escluse",
+      "facts": "Fino a 6 ospiti · pulizie incluse nel prezzo",
       "subtitle": "Gromo · Alta Val Seriana",
       "cta": "Richiedi disponibilità",
       "alt": "La terrazza privata in pietra con un tavolo apparecchiato, il glicine e le montagne sullo sfondo"
@@ -107,8 +107,7 @@
     "calendar": {
       "label": "Calendario delle disponibilità",
       "title": "Scegli le date",
-      "hint": "Tocca il giorno di arrivo e poi quello di partenza. Soggiorno minimo 4 notti.",
-      "legend": "= {high} € a notte · altri giorni {base} €",
+      "hint": "Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti.",
       "prev": "Mese precedente",
       "next": "Mese successivo",
       "clear": "Cancella le date",
@@ -116,31 +115,26 @@
       "pickDeparture": "Ora scegli il giorno di partenza (minimo {n} notti).",
       "night": "1 notte",
       "nights": "{n} notti",
-      "summary": "{nights}: {stay} € + pulizie {cleaning} € = {total} €",
-      "perNight": "{price} € a notte",
+      "summary": "{nights}: {total} € in totale, pulizie incluse",
+      "free": "libero",
       "booked": "occupato",
       "closed": "non prenotabile",
       "minError": "Il soggiorno minimo è di {n} notti.",
       "until": "Al momento si può prenotare fino al {date}.",
       "bookedError": "Alcune notti scelte sono già occupate: scegli altre date.",
-      "note": "Prezzo indicativo: ti confermiamo disponibilità e totale via email."
+      "note": "Prezzo totale con pulizie incluse, indicativo: ti confermiamo disponibilità e importo via email."
     },
     "enquiry": {
       "rates": {
-        "night": {
-          "label": "A notte",
-          "value": "110 €",
-          "note": "150 € per il ponte di Sant'Ambrogio e le feste natalizie (23 dicembre – 6 gennaio), 250 € la notte del 31 dicembre"
+        "price": {
+          "label": "Prezzo",
+          "value": "Totale, pulizie incluse",
+          "note": "Scegli ospiti e date qui sotto: l'importo compare subito"
         },
         "min": {
           "label": "Soggiorno minimo",
           "value": "4 notti",
           "note": "3 per il ponte di Sant'Ambrogio"
-        },
-        "cleaning": {
-          "label": "Pulizie finali",
-          "value": "40 €",
-          "note": "60 € per 5 o 6 ospiti"
         }
       },
       "monthly": "Per affitti di mesi interi, scrivimi direttamente",
@@ -173,7 +167,6 @@
       "eyebrow": "5–8 dicembre",
       "title": "Ponte di Sant'Ambrogio a Gromo",
       "text": "Qualche giorno in montagna? Scrivici per sapere se Le Rondini è libera.",
-      "price": "150 € a notte, pulizie escluse.",
       "cta": "Scrivici su WhatsApp",
       "close": "Chiudi",
       "whatsappMessage": "Ciao! Vorrei sapere se Le Rondini è disponibile per il ponte di Sant'Ambrogio (5–8 dicembre)."
@@ -308,7 +301,7 @@
     },
     "hero": {
       "promise": "In one of Italy's most beautiful villages, a 150 m² home with a private 50 m² terrace facing the mountains, the only one of its kind in the area. Room to be together, with family or friends, in summer and winter alike.",
-      "facts": "Sleeps 6 · from €110 a night, cleaning not included",
+      "facts": "Sleeps 6 · cleaning included in the price",
       "subtitle": "Gromo · Alta Val Seriana",
       "cta": "Check availability",
       "alt": "The private stone terrace with a table set for a meal, the wisteria and the mountains beyond"
@@ -405,8 +398,7 @@
     "calendar": {
       "label": "Availability calendar",
       "title": "Choose your dates",
-      "hint": "Tap your arrival day, then your departure day. Minimum stay 4 nights.",
-      "legend": "= €{high} a night · other days €{base}",
+      "hint": "Choose the number of guests, then tap your arrival day and your departure day. Minimum stay 4 nights.",
       "prev": "Previous month",
       "next": "Next month",
       "clear": "Clear dates",
@@ -414,31 +406,26 @@
       "pickDeparture": "Now choose your departure day (minimum {n} nights).",
       "night": "1 night",
       "nights": "{n} nights",
-      "summary": "{nights}: €{stay} + cleaning €{cleaning} = €{total}",
-      "perNight": "€{price} a night",
+      "summary": "{nights}: €{total} in total, cleaning included",
+      "free": "available",
       "booked": "booked",
       "closed": "not bookable",
       "minError": "The minimum stay is {n} nights.",
       "until": "Bookings are currently open until {date}.",
       "bookedError": "Some of the nights you chose are already booked: please pick other dates.",
-      "note": "Estimated price: we'll confirm availability and the total by email."
+      "note": "Estimated total, cleaning included: we'll confirm availability and the amount by email."
     },
     "enquiry": {
       "rates": {
-        "night": {
-          "label": "Per night",
-          "value": "€110",
-          "note": "€150 for the Sant'Ambrogio long weekend and over Christmas (23 December – 6 January), €250 for the night of 31 December"
+        "price": {
+          "label": "Price",
+          "value": "Total, cleaning included",
+          "note": "Choose guests and dates below: the amount appears right away"
         },
         "min": {
           "label": "Minimum stay",
           "value": "4 nights",
           "note": "3 for the Sant'Ambrogio long weekend"
-        },
-        "cleaning": {
-          "label": "Final cleaning",
-          "value": "€40",
-          "note": "€60 for 5 or 6 guests"
         }
       },
       "monthly": "To rent for whole months, message me directly",
@@ -471,7 +458,6 @@
       "eyebrow": "5–8 December",
       "title": "Sant'Ambrogio long weekend in Gromo",
       "text": "A few days in the mountains? Message us to check whether Le Rondini is free.",
-      "price": "€150 a night, cleaning not included.",
       "cta": "Message us on WhatsApp",
       "close": "Close",
       "whatsappMessage": "Hi! I'd like to know whether Le Rondini is available for the Sant'Ambrogio long weekend (5–8 December)."
