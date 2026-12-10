@@ -101,13 +101,14 @@
         "Come previsto dalla legge italiana, all'arrivo è richiesto un documento d'identità valido per ogni ospite.",
         "All'inizio della via c'è un alimentari, raggiungibile a piedi (al ritorno c'è una bella salita, con le borse della spesa conviene l'auto).",
         "La strada per gli Spiazzi (7 km) è di montagna: in inverno gomme da neve o catene a bordo sono indispensabili.",
-        "Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00."
+        "Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00.",
+        "I cani di piccola taglia, ben educati, sono ammessi."
       ]
     },
     "calendar": {
       "label": "Calendario delle disponibilità",
       "title": "Scegli le date",
-      "hint": "Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti.",
+      "hint": "Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti (3 per le feste).",
       "prev": "Mese precedente",
       "next": "Mese successivo",
       "clear": "Cancella le date",
@@ -116,6 +117,7 @@
       "night": "1 notte",
       "nights": "{n} notti",
       "summary": "{nights}: {total} € in totale, pulizie incluse",
+      "offer": "Sconto feste del 10% sulle notti già applicato.",
       "free": "libero",
       "booked": "occupato",
       "closed": "non prenotabile",
@@ -134,7 +136,7 @@
         "min": {
           "label": "Soggiorno minimo",
           "value": "4 notti",
-          "note": "3 per il ponte di Sant'Ambrogio"
+          "note": "3 per le feste (23 dicembre – 6 gennaio)"
         }
       },
       "monthly": "Per affitti di mesi interi, scrivici direttamente",
@@ -164,12 +166,12 @@
       "successText": "Ti risponderemo al più presto all'indirizzo email che ci hai indicato."
     },
     "promo": {
-      "eyebrow": "5–8 dicembre",
-      "title": "Ponte di Sant'Ambrogio a Gromo",
-      "text": "Qualche giorno in montagna? Scrivici per sapere se Le Rondini è libera.",
+      "eyebrow": "Feste: 23 dicembre – 6 gennaio",
+      "title": "10% di sconto per le feste",
+      "text": "Prenota prima del 18 dicembre. Minimo 3 notti, prosecco di benvenuto incluso.",
       "cta": "Scrivici su WhatsApp",
       "close": "Chiudi",
-      "whatsappMessage": "Ciao! Vorrei sapere se Le Rondini è disponibile per il ponte di Sant'Ambrogio (5–8 dicembre)."
+      "whatsappMessage": "Ciao! Vorrei sapere se Le Rondini è libera per le feste, con lo sconto del 10% e il prosecco di benvenuto."
     },
     "story": {
       "eyebrow": "La mia storia",
@@ -392,13 +394,14 @@
         "As required by Italian law, a valid ID is needed for every guest on arrival.",
         "There's a grocery shop at the start of the street, within walking distance (it's a steep walk back up, so with shopping bags the car is easier).",
         "The road up to Spiazzi (7 km) is a mountain road: in winter, snow tyres or chains are essential.",
-        "No parties or events. Smoking on the terrace only. Quiet hours 10pm–8am."
+        "No parties or events. Smoking on the terrace only. Quiet hours 10pm–8am.",
+        "Small, well-behaved dogs are welcome."
       ]
     },
     "calendar": {
       "label": "Availability calendar",
       "title": "Choose your dates",
-      "hint": "Choose the number of guests, then tap your arrival day and your departure day. Minimum stay 4 nights.",
+      "hint": "Choose the number of guests, then tap your arrival day and your departure day. Minimum stay 4 nights (3 over the holidays).",
       "prev": "Previous month",
       "next": "Next month",
       "clear": "Clear dates",
@@ -407,6 +410,7 @@
       "night": "1 night",
       "nights": "{n} nights",
       "summary": "{nights}: €{total} in total, cleaning included",
+      "offer": "10% holiday discount on the nights already applied.",
       "free": "available",
       "booked": "booked",
       "closed": "not bookable",
@@ -425,7 +429,7 @@
         "min": {
           "label": "Minimum stay",
           "value": "4 nights",
-          "note": "3 for the Sant'Ambrogio long weekend"
+          "note": "3 over the holidays (23 December – 6 January)"
         }
       },
       "monthly": "To rent for whole months, message us directly",
@@ -455,12 +459,12 @@
       "successText": "We'll reply as soon as possible to the email address you gave us."
     },
     "promo": {
-      "eyebrow": "5–8 December",
-      "title": "Sant'Ambrogio long weekend in Gromo",
-      "text": "A few days in the mountains? Message us to check whether Le Rondini is free.",
+      "eyebrow": "Holidays: 23 December – 6 January",
+      "title": "10% off for the holidays",
+      "text": "Book before 18 December. Minimum 3 nights, welcome prosecco included.",
       "cta": "Message us on WhatsApp",
       "close": "Close",
-      "whatsappMessage": "Hi! I'd like to know whether Le Rondini is available for the Sant'Ambrogio long weekend (5–8 December)."
+      "whatsappMessage": "Hi! I'd like to know whether Le Rondini is available over the holidays, with the 10% discount and welcome prosecco."
     },
     "story": {
       "eyebrow": "My story",

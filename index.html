@@ -567,6 +567,7 @@
           <li data-i18n="know.items.2">All'inizio della via c'è un alimentari, raggiungibile a piedi (al ritorno c'è una bella salita, con le borse della spesa conviene l'auto).</li>
           <li data-i18n="know.items.3">La strada per gli Spiazzi (7 km) è di montagna: in inverno gomme da neve o catene a bordo sono indispensabili.</li>
           <li data-i18n="know.items.4">Niente feste o eventi. Si può fumare solo in terrazza. Orari di silenzio 22:00–08:00.</li>
+          <li data-i18n="know.items.5">I cani di piccola taglia, ben educati, sono ammessi.</li>
         </ul>
       </div>
     </section>
@@ -612,7 +613,7 @@
           </div>
           <div class="rates__row">
             <dt data-i18n="enquiry.rates.min.label">Soggiorno minimo</dt>
-            <dd><span class="rates__value" data-i18n="enquiry.rates.min.value">4 notti</span> <span class="rates__note" data-i18n="enquiry.rates.min.note">3 per il ponte di Sant'Ambrogio</span></dd>
+            <dd><span class="rates__value" data-i18n="enquiry.rates.min.value">4 notti</span> <span class="rates__note" data-i18n="enquiry.rates.min.note">3 per le feste (23 dicembre – 6 gennaio)</span></dd>
           </div>
         </dl>
         <p class="rates__monthly"><a data-whatsapp="enquiry.monthlyMessage" target="_blank" rel="noopener" href="https://wa.me/61431798927?text=Ciao%20Davide%21%20Vorrei%20informazioni%20per%20affittare%20Le%20Rondini%20per%20uno%20o%20pi%C3%B9%20mesi%20interi." data-i18n="enquiry.monthly">Per affitti di mesi interi, scrivici direttamente</a></p>
@@ -653,7 +654,7 @@
               <!-- Availability calendar: shown by main.js from calendario.json; without it the date fields below still work -->
               <div class="field cal-field" data-cal hidden>
                 <p class="cal-field__label" data-i18n="calendar.title">Scegli le date</p>
-                <p class="cal-field__hint" data-i18n="calendar.hint">Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti.</p>
+                <p class="cal-field__hint" data-i18n="calendar.hint">Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti (3 per le feste).</p>
                 <div class="cal" role="group" aria-label="Calendario delle disponibilità"></div>
                 <div class="cal__foot">
                   <p class="cal__summary" aria-live="polite"></p>
@@ -726,12 +727,12 @@
 
   <!-- Lightbox (enhanced with JS; without JS the gallery links open the full photo) -->
   <!-- Seasonal pop-up: shown by main.js until the date in data-until (inclusive), then never. -->
-  <div class="promo" id="promo" role="dialog" aria-labelledby="promo-title" data-until="2026-12-08" hidden>
+  <div class="promo" id="promo" role="dialog" aria-labelledby="promo-title" data-until="2026-12-17" hidden>
     <button type="button" class="promo__close" aria-label="Chiudi" data-i18n-attr="aria-label:promo.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <p class="promo__eyebrow" data-i18n="promo.eyebrow">5–8 dicembre</p>
-    <p class="promo__title" id="promo-title" data-i18n="promo.title">Ponte di Sant'Ambrogio a Gromo</p>
-    <p class="promo__text" data-i18n="promo.text">Qualche giorno in montagna? Scrivici per sapere se Le Rondini è libera.</p>
-    <a class="btn btn--primary btn--block" data-whatsapp="promo.whatsappMessage" target="_blank" rel="noopener" href="https://wa.me/61431798927?text=Ciao%21%20Vorrei%20sapere%20se%20Le%20Rondini%20%C3%A8%20disponibile%20per%20il%20ponte%20di%20Sant%27Ambrogio%20%285%E2%80%938%20dicembre%29." data-i18n="promo.cta">Scrivici su WhatsApp</a>
+    <p class="promo__eyebrow" data-i18n="promo.eyebrow">Feste: 23 dicembre – 6 gennaio</p>
+    <p class="promo__title" id="promo-title" data-i18n="promo.title">10% di sconto per le feste</p>
+    <p class="promo__text" data-i18n="promo.text">Prenota prima del 18 dicembre. Minimo 3 notti, prosecco di benvenuto incluso.</p>
+    <a class="btn btn--primary btn--block" data-whatsapp="promo.whatsappMessage" target="_blank" rel="noopener" href="https://wa.me/61431798927?text=Ciao%21%20Vorrei%20sapere%20se%20Le%20Rondini%20%C3%A8%20libera%20per%20le%20feste%2C%20con%20lo%20sconto%20del%2010%25%20e%20il%20prosecco%20di%20benvenuto." data-i18n="promo.cta">Scrivici su WhatsApp</a>
   </div>
 
   <!-- Always-visible WhatsApp button -->

@@ -13,7 +13,9 @@
   "prenotabileFino": "2027-05-31",
   "minimoNotti": 4,
   "eccezioniMinimo": [
-    { "nome": "Ponte di Sant'Ambrogio", "dal": "12-05", "al": "12-07", "minimo": 3 }
+    { "nome": "Ponte di Sant'Ambrogio", "dal": "12-05", "al": "12-07", "minimo": 3 },
+    { "nome": "Feste natalizie", "dal": "12-23", "al": "01-06", "minimo": 3 }
   ],
+  "offerta": { "nome": "Feste 2026", "sconto": 10, "prenotaEntro": "2026-12-17", "dal": "2026-12-23", "al": "2027-01-06" },
   "occupato": []
 }

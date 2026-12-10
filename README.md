@@ -240,3 +240,7 @@ to look for. The free plan includes 100 form submissions per month.)
 **Photo moves (Nov 2026):** the gallery is now 22 (big) + 01 and 23 stacked, then 07, 09, 11. The wisteria (19)
 is the faded background of "Da sapere"; the drinks detail (02) is a faded decoration in the top corner of the
 enquiry section.
+
+**Holiday offer (Dec 2026):** `calendario.json` -> `offerta` takes 10% off the nights from 23 Dec to 6 Jan for
+requests made until `prenotaEntro`; the pop-up (`promo` in `content.json`, `data-until` in `index.html`) ends the same day.
+Both stop by themselves. Minimum stay over the holidays is 3 nights (`eccezioniMinimo`).

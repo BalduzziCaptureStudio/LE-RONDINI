@@ -316,7 +316,14 @@
       for (var d = a; d < b; d = addDays(d, 1)) { if (booked[d]) return false; }
       return true;
     }
-    function stayCost(a, b) { var sum = 0; for (var d = a; d < b; d = addDays(d, 1)) sum += rate(d); return sum; }
+    /* time-limited offer from calendario.json: a percentage off the nights inside its dates, for requests sent by 'prenotaEntro' */
+    function offerApplies(d) { var o = cfg.offerta; return !!o && today <= o.prenotaEntro && d >= o.dal && d <= o.al; }
+    function hasOffer(a, b) { for (var d = a; d < b; d = addDays(d, 1)) { if (offerApplies(d)) return true; } return false; }
+    function stayCost(a, b) {
+      var sum = 0;
+      for (var d = a; d < b; d = addDays(d, 1)) sum += offerApplies(d) ? rate(d) * (100 - cfg.offerta.sconto) / 100 : rate(d);
+      return Math.round(sum);
+    }
     function md(s) { return s.slice(5); }
     function inRange(r, m) { return r.dal <= r.al ? (m >= r.dal && m <= r.al) : (m >= r.dal || m <= r.al); }
     function minNights(a) {
@@ -359,8 +366,10 @@
         var n = nights(a, b), stay = stayCost(a, b), c = cleaning();
         summary.textContent = fill(t('calendar.summary', '{nights}: {total} € in totale, pulizie incluse'),
           { nights: nightsText(n), total: stay + c });
+        var offer = hasOffer(a, b);
+        if (offer) summary.textContent += '. ' + t('calendar.offer', 'Sconto feste del 10% sulle notti già applicato.');
         quote.value = n + (n === 1 ? ' notte' : ' notti') + ' dal ' + dmy(a) + ' al ' + dmy(b) + ', ' + guests.value + ' ospiti: ' +
-          (stay + c) + ' € in totale, pulizie incluse (soggiorno ' + stay + ' € + pulizie ' + c + ' €; stima dal calendario del sito)';
+          (stay + c) + ' € in totale, pulizie incluse (soggiorno ' + stay + ' € + pulizie ' + c + ' €; stima dal calendario del sito)' + (offer ? ' – sconto feste ' + cfg.offerta.sconto + '% applicato, prosecco di benvenuto' : '');
       } else {
         summary.textContent = clash ? problem
           : (a && !b ? fill(t('calendar.pickDeparture', 'Ora scegli il giorno di partenza (minimo {n} notti).'), { n: minNights(a) })
