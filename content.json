@@ -108,7 +108,7 @@
     "calendar": {
       "label": "Calendario delle disponibilità",
       "title": "Scegli le date",
-      "hint": "Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti (3 per le feste).",
+      "hint": "Scegli il numero di ospiti, poi tocca il giorno di arrivo e quello di partenza. Soggiorno minimo 4 notti, anche per le feste.",
       "prev": "Mese precedente",
       "next": "Mese successivo",
       "clear": "Cancella le date",
@@ -136,7 +136,7 @@
         "min": {
           "label": "Soggiorno minimo",
           "value": "4 notti",
-          "note": "3 per le feste (23 dicembre – 6 gennaio)"
+          "note": "anche per le feste (23 dicembre – 6 gennaio)"
         }
       },
       "monthly": "Per affitti di mesi interi, scrivici direttamente",
@@ -168,7 +168,7 @@
     "promo": {
       "eyebrow": "Feste: 23 dicembre – 6 gennaio",
       "title": "10% di sconto per le feste",
-      "text": "Prenota prima del 18 dicembre. Minimo 3 notti, prosecco di benvenuto incluso.",
+      "text": "Prenota prima del 18 dicembre. Minimo 4 notti, prosecco di benvenuto incluso.",
       "cta": "Scrivici su WhatsApp",
       "close": "Chiudi",
       "whatsappMessage": "Ciao! Vorrei sapere se Le Rondini è libera per le feste, con lo sconto del 10% e il prosecco di benvenuto."
@@ -401,7 +401,7 @@
     "calendar": {
       "label": "Availability calendar",
       "title": "Choose your dates",
-      "hint": "Choose the number of guests, then tap your arrival day and your departure day. Minimum stay 4 nights (3 over the holidays).",
+      "hint": "Choose the number of guests, then tap your arrival day and your departure day. Minimum stay 4 nights, holidays included.",
       "prev": "Previous month",
       "next": "Next month",
       "clear": "Clear dates",
@@ -429,7 +429,7 @@
         "min": {
           "label": "Minimum stay",
           "value": "4 nights",
-          "note": "3 over the holidays (23 December – 6 January)"
+          "note": "holidays included (23 December – 6 January)"
         }
       },
       "monthly": "To rent for whole months, message us directly",
@@ -461,7 +461,7 @@
     "promo": {
       "eyebrow": "Holidays: 23 December – 6 January",
       "title": "10% off for the holidays",
-      "text": "Book before 18 December. Minimum 3 nights, welcome prosecco included.",
+      "text": "Book before 18 December. Minimum 4 nights, welcome prosecco included.",
       "cta": "Message us on WhatsApp",
       "close": "Close",
       "whatsappMessage": "Hi! I'd like to know whether Le Rondini is available over the holidays, with the 10% discount and welcome prosecco."

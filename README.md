@@ -243,4 +243,4 @@ enquiry section.
 
 **Holiday offer (Dec 2026):** `calendario.json` -> `offerta` takes 10% off the nights from 23 Dec to 6 Jan for
 requests made until `prenotaEntro`; the pop-up (`promo` in `content.json`, `data-until` in `index.html`) ends the same day.
-Both stop by themselves. Minimum stay over the holidays is 3 nights (`eccezioniMinimo`).
+Both stop by themselves. Minimum stay over the holidays is 4 nights, like the rest of the year (`eccezioniMinimo` is empty; add an entry to lower it for a period).
